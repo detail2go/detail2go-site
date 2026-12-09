@@ -1,889 +1,506 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail2Go | Estética Automotriz & Tratamientos Cerámicos</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: '#3b82f6',
-                        brandDark: '#1d4ed8',
-                        gold: '#f59e0b',
-                        goldLight: '#fbbf24',
-                        midSlate: '#0f172a',
-                        cardSlate: '#1e293b',
-                        borderSlate: '#334155',
-                        mutedText: '#94a3b8'
-                    },
-                    fontFamily: {
-                        heading: ['Orbitron', 'sans-serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail2Go | Detailing y cerámico automotriz en Arequipa</title>
+<meta name="description" content="Lavado y detailing a domicilio en Arequipa. Tratamientos cerámicos Vonixx en Sachaca o FirstStop. Reserva por WhatsApp.">
+<meta name="theme-color" content="#060B16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#060B16; --acero:#0E1A2F; --azul:#2E7DD7; --azul-osc:#1F63B3; --azul-suave:#EAF2FC;
+  --ambar:#FFB938; --ambar-suave:#FFF4DC; --tinta:#0B1424; --gris:#5B667A; --linea:#E3E8EF; --fondo:#F6F8FB; --blanco:#fff; --verde:#1FA855;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--tinta);background:var(--blanco);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.disp{font-family:'Anton','Impact',sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:1.05}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--azul)}
+h2.disp{font-size:clamp(30px,5vw,46px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-wa{background:var(--verde);color:#fff}
+.btn-wa:hover{background:#178a47}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-azul:hover{background:var(--azul-osc)}
+.btn-line{border:2px solid rgba(255,255,255,.35);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
 
-    <style>
-        :root { scroll-behavior: smooth; }
-        body { 
-            background-color: #0f172a; 
-            color: #f1f5f9; 
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:38px;width:auto}
+.wordmark{display:none;font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.03em;color:var(--noche)}
+.wordmark b{color:var(--azul);font-weight:400}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:700;color:var(--gris)}
+.nav-links a:hover{color:var(--azul)}
+.nav-links .btn{padding:10px 18px;font-size:14px;color:#fff}
+@media(max-width:720px){.nav-links a:not(.btn){display:none}}
 
-        .heading-font { font-family: 'Orbitron', sans-serif; letter-spacing: 0.03em; }
-        
-        .glass-card {
-            background: rgba(30, 41, 59, 0.75);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(51, 65, 85, 0.8);
-            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+/* HERO */
+.hero{background:radial-gradient(110% 80% at 0% 0%,#12295a 0%,var(--noche) 60%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,transparent,var(--azul) 35%,#6FA8EE 62%,transparent)}
+.hero h1{font-size:clamp(40px,8vw,84px);max-width:800px}
+.hero h1 span{color:var(--ambar)}
+.lema{margin:20px 0 10px;font-size:clamp(17px,2.4vw,22px);font-weight:700;color:var(--ambar)}
+.hero p.sub{max-width:560px;color:#C9D2E1;font-size:17px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.trust div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;font-size:13px;font-weight:700;line-height:1.35;color:#E6ECF6}
+.trust small{display:block;font-weight:400;color:#9FB0CA;font-size:12px;margin-top:2px}
+@media(max-width:820px){.trust{grid-template-columns:1fr 1fr}}
 
-        .glass-card-ceramic {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(45, 34, 18, 0.8) 100%);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            box-shadow: 0 15px 35px -5px rgba(245, 158, 11, 0.1);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+/* SECCIONES */
+section{padding:72px 0}
+.head{max-width:640px;margin-bottom:34px}
+.head h2{margin:8px 0 10px}
+.head p{color:var(--gris)}
+.alt{background:var(--fondo)}
 
-        .active-card {
-            background: rgba(30, 41, 59, 0.95) !important;
-            border-color: #3b82f6 !important;
-            box-shadow: 0 0 25px rgba(59, 130, 246, 0.35);
-            transform: translateY(-3px);
-        }
+/* CONTROLES */
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:26px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:4px;gap:2px}
+.seg button{padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;color:var(--gris)}
+.seg button[aria-pressed="true"]{background:var(--noche);color:#fff}
+.seg.veh button[aria-pressed="true"]{background:var(--azul)}
+.where{font-size:14px;color:var(--gris);display:flex;align-items:center;gap:8px;margin-bottom:20px;background:var(--azul-suave);border-radius:12px;padding:12px 16px}
+.where b{color:var(--tinta)}
 
-        .active-ceramic-card {
-            background: rgba(51, 39, 21, 0.95) !important;
-            border-color: #f59e0b !important;
-            box-shadow: 0 0 30px rgba(245, 158, 11, 0.35);
-            transform: translateY(-3px);
-        }
+/* CARDS DE SERVICIO */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:#fff;border:2px solid var(--linea);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;transition:border-color .15s,box-shadow .15s;text-align:left;width:100%}
+.card:hover{border-color:#C5D6EE}
+.card[aria-pressed="true"]{border-color:var(--azul);box-shadow:0 10px 30px rgba(46,125,215,.15)}
+.badge{position:absolute;top:-12px;left:20px;background:var(--ambar);color:var(--noche);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+.card h3{font-size:20px;line-height:1.2}
+.card .desc{font-size:14px;color:var(--gris)}
+.price-row{display:flex;align-items:baseline;gap:10px}
+.price{font-family:'Anton',sans-serif;font-size:40px;line-height:1;color:var(--noche)}
+.old{color:#98A2B3;text-decoration:line-through;font-size:16px}
+.dur{font-size:12px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.08em}
+.card ul{list-style:none;display:grid;gap:7px;font-size:14px}
+.card li{display:flex;gap:9px;align-items:flex-start}
+.card li::before{content:"";flex:0 0 18px;height:18px;margin-top:2px;border-radius:50%;background:var(--azul-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E7DD7' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.card .note{font-size:12px;color:var(--gris);border-top:1px dashed var(--linea);padding-top:10px}
+.pick{margin-top:auto;padding:12px;border-radius:12px;background:var(--fondo);font-weight:700;font-size:14px;text-align:center;color:var(--azul)}
+.card[aria-pressed="true"] .pick{background:var(--azul);color:#fff}
+.card.cer[aria-pressed="true"]{border-color:var(--ambar);box-shadow:0 10px 30px rgba(255,185,56,.22)}
+.card.cer[aria-pressed="true"] .pick{background:var(--ambar);color:var(--noche)}
+.promo{background:var(--ambar-suave);border:1px solid #F5D58E;border-radius:14px;padding:14px 18px;font-size:14px;margin-bottom:20px}
+.hint{font-size:13px;color:var(--gris);margin-top:16px}
 
-        .hero-bg {
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.98)), 
-                        url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=2000');
-            background-size: cover;
-            background-position: center;
-        }
+/* PASOS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:24px;counter-increment:s}
+.step::before{content:counter(s,decimal-leading-zero);font-family:'Anton',sans-serif;font-size:34px;color:var(--azul)}
+.step h3{font-size:17px;margin:6px 0}
+.step p{font-size:14px;color:var(--gris)}
 
-        .img-overlay {
-            background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.2) 100%);
-        }
+/* RESERVA */
+.book{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+@media(max-width:860px){.book{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:26px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-size:13px;font-weight:700}
+.field input[type=text],.field input[type=date]{width:100%;padding:14px;border:2px solid var(--linea);border-radius:12px;font:inherit;background:#fff}
+.field input:focus{border-color:var(--azul);outline:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--linea);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:14px}
+.opt input{margin-top:4px;accent-color:var(--azul)}
+.opt:has(input:checked){border-color:var(--azul);background:var(--azul-suave)}
+.opt small{display:block;color:var(--gris);font-size:12px}
+.summary{background:var(--noche);color:#fff;border-radius:var(--r);padding:26px;position:sticky;top:90px}
+.summary .k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FA6CC}
+.summary .svc{font-size:20px;font-weight:700;margin:4px 0}
+.summary .tot{font-family:'Anton',sans-serif;font-size:56px;color:var(--ambar);line-height:1;margin:14px 0 6px}
+.summary dl{display:grid;gap:10px;font-size:14px;margin:18px 0;color:#D4DDEC}
+.summary dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px}
+.summary dd{text-align:right;font-weight:700;color:#fff}
+.summary .btn{width:100%;padding:16px;font-size:16px}
+.summary small{display:block;margin-top:12px;color:#8FA6CC;font-size:12px;text-align:center}
 
-        .service-img-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 1.25rem;
-            height: 180px;
-        }
+/* CONTACTO / FOOTER */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.contact a{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:20px 22px;display:block}
+.contact a:hover{border-color:var(--verde)}
+.contact small{color:var(--gris);display:block;font-size:13px}
+.contact b{font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.02em}
+footer{background:var(--noche);color:#9FB0CA;padding:44px 0;font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer a:hover{color:#fff}
+footer .lm{color:var(--ambar);font-weight:700}
+.social{display:flex;gap:18px;font-weight:700}
 
-        .service-img-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-            filter: brightness(0.85) contrast(1.1);
-        }
-
-        .active-card .service-img-card img {
-            transform: scale(1.06);
-            filter: brightness(1);
-        }
-
-        .extra-badge {
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid #334155;
-            color: #cbd5e1;
-            transition: all 0.25s ease;
-        }
-        
-        .extra-badge.active {
-            background: #2563eb;
-            border-color: #3b82f6;
-            color: white;
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
-        }
-
-        .extra-badge.disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-            background: rgba(15, 23, 42, 0.4);
-        }
-
-        .tab-btn {
-            transition: all 0.3s ease;
-        }
-        .tab-btn.active-tab {
-            background-color: #2563eb;
-            color: #ffffff;
-            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.4);
-        }
-
-        /* Scrollbar Personalizado */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
-    </style>
+/* BARRA FIJA MÓVIL */
+.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;background:var(--noche);color:#fff;border-radius:16px;padding:10px 12px 10px 18px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.fab span{font-size:13px;line-height:1.25}
+.fab b{display:block;font-size:16px;color:var(--ambar)}
+.fab .btn{padding:12px 18px;font-size:14px}
+@media(max-width:860px){.fab{display:flex}body{padding-bottom:84px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body class="overflow-x-hidden antialiased text-slate-200 bg-slate-900">
+<body>
 
-    <nav class="fixed top-0 w-full z-[100] bg-slate-900/85 backdrop-blur-md border-b border-slate-800 shadow-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2">
-                <span class="heading-font text-xl md:text-2xl font-black italic tracking-wider text-white">DETAIL<span class="text-brand">2GO</span></span>
-                <span class="hidden sm:inline-block text-[9px] bg-blue-950 text-blue-400 font-black px-2 py-0.5 rounded border border-blue-800 uppercase">Arequipa</span>
-            </a>
-            
-            <div class="flex items-center gap-4 sm:gap-8">
-                <div class="hidden md:flex items-center gap-5 text-slate-400">
-                    <a href="https://www.instagram.com/detail2.go/" target="_blank" class="hover:text-brand transition-colors"><i class="fa-brands fa-instagram text-lg"></i></a>
-                    <a href="https://www.tiktok.com/@detail2go_?" target="_blank" class="hover:text-brand transition-colors"><i class="fa-brands fa-tiktok text-lg"></i></a>
-                </div>
-                
-                <div class="flex items-center gap-3 sm:gap-6">
-                    <a href="#servicios" class="text-[10px] font-black uppercase tracking-widest text-slate-300 hover:text-brand transition-colors">Servicios</a>
-                    <a href="#proceso" class="hidden sm:inline-block text-[10px] font-black uppercase tracking-widest text-slate-300 hover:text-brand transition-colors">Proceso Cerámico</a>
-                    <a href="#reserva" class="bg-brand hover:bg-brandDark text-white px-5 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg shadow-brand/25 hover:scale-105 transition-all">Reservar Cita</a>
-                </div>
-            </div>
+<nav>
+  <div class="wrap nav-in">
+    <a href="#" class="brand" aria-label="Detail2Go">
+      <img src="img/logo.png" alt="Detail2Go" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="wordmark">DETAIL<b>2GO</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#proceso">Cerámico</a>
+      <a href="#reserva" class="btn btn-azul">Reservar</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#8FB6EE">Arequipa · Productos Vonixx</p>
+    <h1 class="disp" style="margin-top:10px">Tu auto impecable,<br><span>sin salir de casa</span></h1>
+    <p class="lema">“No vendemos lavados. Te regalamos tiempo.”</p>
+    <p class="sub">Lavado y detailing en tu cochera. Tratamientos cerámicos en nuestra sede en Sachaca o en FirstStop.</p>
+    <div class="hero-cta">
+      <a href="#servicios" class="btn btn-wa">Ver precios</a>
+      <a href="#" class="btn btn-line" data-wa="hola">Escribir por WhatsApp</a>
+    </div>
+    <div class="trust">
+      <div>Lavado y detailing a domicilio<small>Solo necesitas agua y luz</small></div>
+      <div>Cerámico hasta 3 años<small>Planes Pro y Elite</small></div>
+      <div>Productos originales Vonixx<small>V40, V30, V-Paint Pro</small></div>
+      <div>Cerámico en Sachaca o FirstStop<small>Tú eliges dónde</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Servicios y precios</span>
+      <h2 class="disp">Elige lo que necesitas</h2>
+      <p>Toca un servicio para seleccionarlo. Abajo reservas por WhatsApp con el precio ya calculado.</p>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Tipo de servicio">
+        <button type="button" data-cat="lavado" aria-pressed="true">Lavado y detailing</button>
+        <button type="button" data-cat="ceramico" aria-pressed="false">Cerámico</button>
+      </div>
+      <div class="seg veh" role="group" aria-label="Tipo de vehículo" id="vehSeg">
+        <button type="button" data-veh="sedan" aria-pressed="true">Sedán / Hatchback</button>
+        <button type="button" data-veh="suv" aria-pressed="false">SUV / Camioneta</button>
+      </div>
+    </div>
+
+    <div class="where" id="where"></div>
+    <div id="promoBox"></div>
+    <div class="grid" id="cards"></div>
+    <p class="hint" id="hint"></p>
+  </div>
+</section>
+
+<section id="como" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 class="disp">Reservar es simple</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Eliges y nos escribes</h3><p>Selecciona el servicio, tu auto y la fecha. Se abre WhatsApp con todo listo.</p></div>
+      <div class="step"><h3>Confirmamos fecha</h3><p>Te respondemos con disponibilidad y la hora exacta.</p></div>
+      <div class="step"><h3>Vamos o nos visitas</h3><p>Lavado, detailing y faros: llegamos a tu cochera. Cerámico: en Sachaca o FirstStop.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Proceso del cerámico</span>
+      <h2 class="disp">Así trabajamos tu pintura</h2>
+      <p>Un cerámico mal preparado se cae a los pocos meses. Por eso el trabajo está en la preparación.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Lavado y pre-lavado</h3><p>Eliminamos suciedad en emblemas y rejillas con brochas y shampoo de pH neutro.</p></div>
+      <div class="step"><h3>Descontaminado</h3><p>Clay bar para sacar hollín y minerales incrustados. Luego, nuevo lavado.</p></div>
+      <div class="step"><h3>Pulido</h3><p>Vonixx V40 en todos los planes. Elite suma V30 para el brillo final.</p></div>
+      <div class="step"><h3>Protección cerámica</h3><p>Sinergy Paint (Start) o V-Paint Pro (Pro y Elite). Elite lleva doble capa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserva" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Reserva</span>
+      <h2 class="disp">Agenda por WhatsApp</h2>
+    </div>
+    <div class="book">
+      <div class="panel">
+        <div class="field">
+          <label for="fName">Tu nombre</label>
+          <input type="text" id="fName" placeholder="Ej: Carlos Pérez" autocomplete="name">
         </div>
-    </nav>
-
-    <header class="hero-bg min-h-screen flex items-center pt-28 pb-16 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-6 w-full" data-aos="fade-up">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-black tracking-widest uppercase mb-6 shadow-sm">
-                <i class="fa-solid fa-gem text-amber-400 animate-pulse"></i> Tratamientos Cerámicos Vonixx® A Domicilio
-            </div>
-            
-            <h1 class="heading-font text-4xl sm:text-6xl md:text-7xl font-black text-white leading-none mb-3 italic">
-                ESTÉTICA<br><span class="text-brand">AUTOMOTRIZ</span>
-            </h1>
-
-            <!-- Frase Lema Principal -->
-            <div class="mb-6">
-                <p class="heading-font text-amber-400 font-black text-lg sm:text-2xl tracking-wider italic uppercase drop-shadow-md">
-                    "NO VENDEMOS LAVADOS, TE REGALAMOS <span class="text-white underline decoration-brand decoration-4">TIEMPO</span>"
-                </p>
-            </div>
-
-            <p class="text-slate-300 text-base md:text-lg mb-8 max-w-2xl font-normal leading-relaxed">
-                Protección extrema, brillo vitrificado profundo y detallado técnico profesional directo en la comodidad de tu cochera en Arequipa.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center mb-12">
-                <a href="#servicios" class="w-full sm:w-auto text-center bg-brand text-white px-8 py-4 rounded-2xl text-xs font-bold uppercase tracking-widest hover:bg-brandDark shadow-xl shadow-brand/25 transition-all">
-                    Ver Tratamientos y Tarifas
-                </a>
-                <a href="#proceso" class="w-full sm:w-auto text-center glass-card text-slate-200 border border-slate-700 px-8 py-4 rounded-2xl text-xs font-bold uppercase tracking-widest hover:bg-slate-800 transition-all">
-                    Conocer Proceso Técnico
-                </a>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl pt-8 border-t border-slate-800">
-                <div class="flex items-center gap-3 bg-slate-800/80 p-3 rounded-2xl border border-slate-700 shadow-sm">
-                    <div class="w-10 h-10 rounded-xl bg-blue-950 text-brand flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-house-chimney text-lg"></i>
-                    </div>
-                    <span class="text-[11px] text-slate-200 font-bold uppercase leading-tight">100% A Domicilio en Cochera</span>
-                </div>
-                <div class="flex items-center gap-3 bg-slate-800/80 p-3 rounded-2xl border border-slate-700 shadow-sm">
-                    <div class="w-10 h-10 rounded-xl bg-amber-950 text-amber-400 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-shield-halved text-lg"></i>
-                    </div>
-                    <span class="text-[11px] text-slate-200 font-bold uppercase leading-tight">Garantía 3 Años (Pro 3Y y Elite)</span>
-                </div>
-                <div class="flex items-center gap-3 bg-slate-800/80 p-3 rounded-2xl border border-slate-700 shadow-sm">
-                    <div class="w-10 h-10 rounded-xl bg-blue-950 text-brand flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-flask text-lg"></i>
-                    </div>
-                    <span class="text-[11px] text-slate-200 font-bold uppercase leading-tight">Insumos Originales Vonixx®</span>
-                </div>
-                <div class="flex items-center gap-3 bg-slate-800/80 p-3 rounded-2xl border border-slate-700 shadow-sm">
-                    <div class="w-10 h-10 rounded-xl bg-slate-700/60 text-slate-300 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-warehouse text-lg"></i>
-                    </div>
-                    <span class="text-[11px] text-slate-200 font-bold uppercase leading-tight">Opción Taller Aliado FirstStop</span>
-                </div>
-            </div>
+        <div class="field">
+          <label for="fCar">Marca y modelo de tu auto</label>
+          <input type="text" id="fCar" placeholder="Ej: Toyota Yaris 2020">
         </div>
-    </header>
-
-    <section id="servicios" class="py-20 bg-slate-900/90 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            
-            <!-- Category Tabs Selector -->
-            <div class="text-center mb-14" data-aos="fade-up">
-                <span class="text-brand heading-font text-xs font-bold uppercase tracking-[0.3em] block mb-2">Configurador de Servicios</span>
-                <h2 class="heading-font text-2xl sm:text-4xl font-black italic text-white mb-6">SELECCIONA TU EXPERIENCIA</h2>
-                
-                <div class="inline-flex p-1.5 rounded-2xl bg-slate-800 border border-slate-700 shadow-lg max-w-full overflow-x-auto gap-1">
-                    <button onclick="switchCategory('standard')" id="tab-standard" class="tab-btn active-tab px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 whitespace-nowrap">
-                        <i class="fa-solid fa-car-wash"></i> Detallado Mantenimiento & Express
-                    </button>
-                    <button onclick="switchCategory('ceramic')" id="tab-ceramic" class="tab-btn text-slate-400 hover:text-white px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 whitespace-nowrap">
-                        <i class="fa-solid fa-gem text-amber-400"></i> Tratamientos Cerámicos High-End
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                
-                <!-- Left Column: Selection Options -->
-                <div class="lg:col-span-7 space-y-10">
-                    
-                    <!-- 1. Vehicle Type -->
-                    <div data-aos="fade-up">
-                        <h3 class="heading-font text-xs text-brand mb-4 tracking-[0.3em] font-bold uppercase flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-blue-950 text-brand flex items-center justify-center text-[10px] font-black border border-blue-800">01</span>
-                            Selecciona tu Tipo de Vehículo
-                        </h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div onclick="setVehicle('Auto')" id="v-auto" class="glass-card p-4 rounded-[2rem] cursor-pointer active-card group">
-                                <div class="service-img-card mb-3">
-                                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&q=80&w=600" alt="Sedan Premium">
-                                    <div class="absolute inset-0 img-overlay flex items-end p-4">
-                                        <span class="heading-font text-xs text-white italic">SEDÁN / HATCHBACK</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div onclick="setVehicle('SUV')" id="v-suv" class="glass-card p-4 rounded-[2rem] cursor-pointer group">
-                                <div class="service-img-card mb-3">
-                                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=600" alt="SUV Premium">
-                                    <div class="absolute inset-0 img-overlay flex items-end p-4">
-                                        <span class="heading-font text-xs text-white italic">SUV / CAMIONETA</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="cat-standard-container" class="space-y-6" data-aos="fade-up">
-                        <h3 class="heading-font text-xs text-brand mb-4 tracking-[0.3em] font-bold uppercase flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-blue-950 text-brand flex items-center justify-center text-[10px] font-black border border-blue-800">02</span>
-                            Elige el Servicio Express o Detallado Estándar
-                        </h3>
-                        
-                        <!-- Full Detail -->
-                        <div onclick="setService('premium')" id="s-premium" class="glass-card p-6 sm:p-8 rounded-[2.5rem] cursor-pointer active-card group">
-                            <div class="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
-                                <div>
-                                    <h4 class="heading-font text-xl text-white italic">FULL DETAIL PREMIUM</h4>
-                                    <p class="text-[10px] text-brand font-black uppercase tracking-wider mt-1">RESTAURACIÓN Y LIMPIEZA PROFUNDA</p>
-                                </div>
-                                <div class="text-right">
-                                    <span class="block text-red-500 line-through font-bold text-xs" id="p-premium-old">S/130</span>
-                                    <span class="heading-font text-3xl text-white font-black" id="p-premium-price">S/90</span>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] text-slate-300">
-                                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
-                                    <p class="text-brand font-black text-[9px] uppercase mb-1">EXTERIOR & MOTOR:</p>
-                                    <p><i class="fa-solid fa-check text-brand mr-1"></i> Lavado Snow Foam & Lavado de Motor</p>
-                                    <p><i class="fa-solid fa-check text-brand mr-1"></i> Descontaminado Profundo & Sellado</p>
-                                </div>
-                                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
-                                    <p class="text-brand font-black text-[9px] uppercase mb-1">INTERIOR:</p>
-                                    <p><i class="fa-solid fa-check text-brand mr-1"></i> Limpieza Completa Salón</p>
-                                    <p><i class="fa-solid fa-check text-brand mr-1"></i> Nutrición Plásticos/Cueros</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Combo Interior + Exterior -->
-                        <div onclick="setService('combo')" id="s-combo" class="glass-card p-6 rounded-[2rem] cursor-pointer group">
-                            <div class="flex justify-between items-center">
-                                <div>
-                                    <h5 class="heading-font text-sm text-white italic uppercase">Combo Interior + Exterior</h5>
-                                    <p class="text-[10px] text-slate-400 mt-1 font-medium">LAVADO COMPLETO NIVEL ESTÁNDAR</p>
-                                </div>
-                                <span class="heading-font text-2xl text-brand" id="p-combo-price">S/55</span>
-                            </div>
-                        </div>
-
-                        <!-- Interior / Exterior Individuales -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div onclick="setService('interior')" id="s-interior" class="glass-card p-6 rounded-[2rem] cursor-pointer group">
-                                <div class="flex justify-between items-start mb-2">
-                                    <h5 class="heading-font text-xs text-white italic">INTERIOR DETAIL</h5>
-                                    <span class="heading-font text-lg text-brand" id="p-interior-price">S/35</span>
-                                </div>
-                                <p class="text-[10px] text-slate-400 font-medium">Aspirado industrial, limpieza técnica y desinfección de plásticos.</p>
-                            </div>
-                            <div onclick="setService('exterior')" id="s-exterior" class="glass-card p-6 rounded-[2rem] cursor-pointer group">
-                                <div class="flex justify-between items-start mb-2">
-                                    <h5 class="heading-font text-xs text-white italic">EXTERIOR GLOSS</h5>
-                                    <span class="heading-font text-lg text-brand" id="p-exterior-price">S/25</span>
-                                </div>
-                                <p class="text-[10px] text-slate-400 font-medium">Lavado Snow Foam, aros e hidratación de neumáticos.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="cat-ceramic-container" class="space-y-6 hidden" data-aos="fade-up">
-                        <h3 class="heading-font text-xs text-amber-400 mb-4 tracking-[0.3em] font-bold uppercase flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-amber-950 text-amber-400 flex items-center justify-center text-[10px] font-black border border-amber-800">02</span>
-                            Elige tu Plan de Tratamiento Cerámico
-                        </h3>
-
-                        <!-- Ceramic Pro 3Y -->
-                        <div onclick="setService('ceramic_pro3y')" id="s-ceramic_pro3y" class="glass-card-ceramic p-6 sm:p-8 rounded-[2.5rem] cursor-pointer relative overflow-hidden group">
-                            <div class="absolute -right-12 -top-12 bg-amber-500 text-slate-950 text-[9px] font-black uppercase tracking-widest py-8 px-14 rotate-45 shadow-lg">
-                                MÁS VENDIDO
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
-                                <div>
-                                    <span class="text-[9px] font-black uppercase text-amber-400 tracking-widest block mb-1"><i class="fa-solid fa-shield-halved mr-1"></i> Garantía Certificada 3 Años</span>
-                                    <h4 class="heading-font text-2xl text-white italic">CERAMIC PRO 3Y</h4>
-                                </div>
-                                <div class="text-right">
-                                    <span class="heading-font text-3xl sm:text-4xl text-amber-400 font-black">S/ 750</span>
-                                </div>
-                            </div>
-
-                            <div class="bg-amber-950/60 border border-amber-800/80 rounded-xl p-3 mb-4 space-y-1">
-                                <p class="text-[11px] font-black text-amber-300 uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1.5 text-amber-400"></i> Pulido Completo & Garantía 3 Años Incluida</p>
-                                <p class="text-[11px] font-black text-slate-200 uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1.5 text-brand"></i> Servicio de Detallado Completo + Motor Incluido</p>
-                            </div>
-
-                            <div class="space-y-2.5 text-xs text-slate-300 mb-6">
-                                <p><i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i><strong>Garantía de 3 Años:</strong> Cobertura ante degradación acelerada y pérdida de hidrofobia.</p>
-                                <p><i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-2"></i><strong>Corrección de Pintura en 2 Pasos:</strong> Corte intermedio + Refino Vonixx V40 (elimina micro-rayas).</p>
-                                <p><i class="fa-solid fa-flask text-amber-400 mr-2"></i><strong>Preparación Química:</strong> Desengrasado profundo con Vonixx Revelax para anclaje molecular perfecto.</p>
-                                <p><i class="fa-solid fa-spray-can text-amber-400 mr-2"></i><strong>Protección Cerámica:</strong> Recubrimiento cerámico líquido vitrificado <strong>Vonixx V-Paint Pro</strong>.</p>
-                                <p><i class="fa-solid fa-sparkles text-amber-400 mr-2"></i><strong>Incluye:</strong> Detallado técnico (Lavado de Motor, interior con Verse, ranuras y descontaminado).</p>
-                            </div>
-
-                            <div class="flex items-center gap-2 pt-4 border-t border-amber-900/60 text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                                <span class="bg-amber-950 text-amber-300 px-2.5 py-1 rounded-md border border-amber-800">Vonixx V-Paint Pro</span>
-                                <span class="bg-slate-800 px-2.5 py-1 rounded-md text-slate-300">Curado seguro libre de polvo</span>
-                            </div>
-                        </div>
-
-                        <!-- Ceramic Start -->
-                        <div onclick="setService('ceramic_start')" id="s-ceramic_start" class="glass-card-ceramic p-6 sm:p-8 rounded-[2.5rem] cursor-pointer group">
-                            <div class="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
-                                <div>
-                                    <span class="text-[9px] font-black uppercase text-brand tracking-widest block mb-1">Protección Hidrofóbica 12 Meses</span>
-                                    <h4 class="heading-font text-xl text-white italic">CERAMIC START</h4>
-                                </div>
-                                <div class="text-right">
-                                    <span class="heading-font text-3xl text-white font-black">S/ 600</span>
-                                </div>
-                            </div>
-
-                            <div class="bg-blue-950/60 border border-blue-800/80 rounded-xl p-3 mb-4 space-y-1">
-                                <p class="text-[11px] font-black text-amber-400 uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1.5"></i> Pulido Completo del Vehículo Incluido</p>
-                                <p class="text-[11px] font-black text-slate-200 uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1.5 text-brand"></i> Servicio de Detallado Completo + Motor Incluido</p>
-                            </div>
-
-                            <div class="space-y-2 text-xs text-slate-300 mb-4">
-                                <p><i class="fa-solid fa-check text-brand mr-2"></i><strong>Corrección Intermedia 1 Paso:</strong> Pulidora Rankor + Vonixx V40.</p>
-                                <p><i class="fa-solid fa-check text-brand mr-2"></i><strong>Protección:</strong> Recubrimiento cerámico en spray <strong>Vonixx Sinergy Paint</strong>.</p>
-                                <p><i class="fa-solid fa-check text-brand mr-2"></i><strong>Duración:</strong> Hasta 12 meses de alta hidrofobia contra polvo y sol radiante de Arequipa.</p>
-                            </div>
-
-                            <div class="pt-3 border-t border-slate-800 text-[10px] font-bold text-slate-400 uppercase">
-                                Incluye Estándar Detail2Go completo + Lavado de Motor
-                            </div>
-                        </div>
-
-                        <!-- Ceramic Elite -->
-                        <div onclick="setService('ceramic_elite')" id="s-ceramic_elite" class="glass-card-ceramic p-6 sm:p-8 rounded-[2.5rem] cursor-pointer group">
-                            <div class="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
-                                <div>
-                                    <span class="text-[9px] font-black uppercase text-purple-400 tracking-widest block mb-1"><i class="fa-solid fa-shield-halved mr-1"></i> Garantía Certificada 3 Años • Doble Capa</span>
-                                    <h4 class="heading-font text-xl text-white italic">CERAMIC ELITE</h4>
-                                </div>
-                                <div class="text-right">
-                                    <span class="heading-font text-3xl text-purple-400 font-black">S/ 800</span>
-                                </div>
-                            </div>
-
-                            <div class="bg-purple-950/60 border border-purple-800/80 rounded-xl p-3 mb-4 space-y-1">
-                                <p class="text-[11px] font-black text-amber-400 uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1.5"></i> Pulido Espejo 3 Pasos & Garantía 3 Años Incluida</p>
-                                <p class="text-[11px] font-black text-slate-200 uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1.5 text-brand"></i> Servicio de Detallado Completo + Motor Incluido</p>
-                            </div>
-
-                            <div class="space-y-2 text-xs text-slate-300 mb-4">
-                                <p><i class="fa-solid fa-shield-halved text-purple-400 mr-2"></i><strong>Garantía de 3 Años:</strong> Respaldo total en brillo y protección vitrificada.</p>
-                                <p><i class="fa-solid fa-check text-purple-400 mr-2"></i><strong>Corrección 3 Pasos:</strong> Corte pesado, Refino y Lustre para brillo espejo total.</p>
-                                <p><i class="fa-solid fa-check text-purple-400 mr-2"></i><strong>Doble Capa de Protección:</strong> Vonixx V-Paint Pro (Base 3Y) + Top Coat Vonixx Sinergy Paint.</p>
-                                <p><i class="fa-solid fa-check text-purple-400 mr-2"></i><strong>Protección Extra:</strong> Sellado cerámico dedicado en plásticos exteriores.</p>
-                            </div>
-
-                            <div class="pt-3 border-t border-slate-800 text-[10px] font-bold text-slate-400 uppercase">
-                                Máxima suavidad al tacto y la mayor repelencia al barro y tierra
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div id="extras-section">
-                        <h3 class="heading-font text-xs text-brand mb-4 tracking-[0.3em] font-bold uppercase flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-blue-950 text-brand flex items-center justify-center text-[10px] font-black border border-blue-800">03</span>
-                            Adicionales Opcionales
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="extras-grid">
-                            <!-- JS dinamico -->
-                        </div>
-                    </div>
-
-                    <div data-aos="fade-up">
-                        <h3 class="heading-font text-xs text-brand mb-4 tracking-[0.3em] font-bold uppercase flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-blue-950 text-brand flex items-center justify-center text-[10px] font-black border border-blue-800">04</span>
-                            ¿Dónde realizar el servicio?
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div onclick="setLocationModality('domicilio')" id="loc-domicilio" class="glass-card p-5 rounded-[2rem] cursor-pointer active-card flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-xl bg-blue-950 text-brand flex items-center justify-center text-lg shrink-0 mt-1">
-                                    <i class="fa-solid fa-house"></i>
-                                </div>
-                                <div>
-                                    <h5 class="heading-font text-xs text-white italic">A Domicilio (En tu Cochera)</h5>
-                                    <p class="text-[10px] text-slate-400 mt-1 font-medium">Atención cómoda sin salir de casa. Requiere punto de agua y energía eléctrica.</p>
-                                </div>
-                            </div>
-
-                            <div onclick="setLocationModality('taller')" id="loc-taller" class="glass-card p-5 rounded-[2rem] cursor-pointer flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center text-lg shrink-0 mt-1">
-                                    <i class="fa-solid fa-warehouse"></i>
-                                </div>
-                                <div>
-                                    <h5 class="heading-font text-xs text-white italic">Taller Aliado FirstStop</h5>
-                                    <p class="text-[10px] text-slate-400 mt-1 font-medium">Mecánica Express El Chaval. Ideal si prefieres dejar el auto en local físico.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="lg:col-span-5" id="reserva">
-                    <div class="sticky top-28 glass-card bg-slate-800/90 p-6 sm:p-8 rounded-[3rem] border-slate-700 shadow-2xl">
-                        <h3 class="heading-font text-center text-sm text-white mb-6 tracking-[0.3em] italic uppercase flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-calendar-check text-brand"></i> Reserva tu Experiencia
-                        </h3>
-                        
-                        <div class="space-y-4 mb-6">
-                            <div class="relative">
-                                <i class="fa-solid fa-user absolute left-4 top-4 text-slate-500 text-xs"></i>
-                                <input type="text" id="form-name" class="w-full bg-slate-900 border border-slate-700 rounded-2xl p-4 pl-11 text-xs focus:border-brand focus:bg-slate-950 outline-none text-white font-bold tracking-wider placeholder:text-slate-500" placeholder="TU NOMBRE COMPLETO">
-                            </div>
-                            <div class="relative">
-                                <i class="fa-solid fa-car absolute left-4 top-4 text-slate-500 text-xs"></i>
-                                <input type="text" id="form-model" oninput="updateCarModelSummary()" class="w-full bg-slate-900 border border-slate-700 rounded-2xl p-4 pl-11 text-xs focus:border-brand focus:bg-slate-950 outline-none text-white font-bold tracking-wider placeholder:text-slate-500" placeholder="MODELO / MARCA (EJ: TOYOTA YARIS, TUCSON)">
-                            </div>
-                            <div>
-                                <label class="text-[8px] font-black uppercase text-slate-400 tracking-widest block mb-1">Fecha Deseada</label>
-                                <input type="date" id="form-date" class="w-full bg-slate-900 border border-slate-700 rounded-2xl p-3.5 text-xs text-white outline-none font-bold">
-                            </div>
-                        </div>
-
-                        <!-- Dynamic Summary Card -->
-                        <div class="bg-slate-950 border border-slate-800 text-white rounded-[2rem] p-6 shadow-xl relative overflow-hidden">
-                            <div class="flex justify-between items-start mb-4">
-                                <div>
-                                    <span class="text-[9px] font-black text-blue-400 uppercase tracking-widest block mb-1" id="sum-vehicle">AUTO SEDÁN</span>
-                                    <h4 class="heading-font text-sm text-white italic" id="sum-service">FULL DETAIL PREMIUM</h4>
-                                    <span class="text-[10px] text-amber-400 font-bold block mt-1 hidden" id="sum-car-model-wrap"><i class="fa-solid fa-car mr-1 text-slate-500"></i> <span id="sum-car-model"></span></span>
-                                    <span class="text-[9px] text-slate-400 font-bold block mt-1" id="sum-modality"><i class="fa-solid fa-house mr-1"></i> A Domicilio</span>
-                                </div>
-                                <span class="heading-font text-3xl text-amber-400 font-black" id="final-total">S/90</span>
-                            </div>
-                            <div id="sum-extras" class="text-[9px] text-slate-300 uppercase tracking-wider mb-4 flex flex-wrap gap-1.5"></div>
-                            
-                            <div class="border-t border-slate-800 pt-4 font-bold text-[9px] text-slate-400 space-y-1">
-                                <p><i class="fa-solid fa-shield-check text-blue-400 mr-1"></i> Confirma disponibilidad en tiempo real vía WhatsApp.</p>
-                                <p><i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Asesoría técnica directa con el especialista.</p>
-                            </div>
-                        </div>
-
-                        <button onclick="sendWhatsApp()" class="w-full mt-6 bg-emerald-600 hover:bg-emerald-500 text-white py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:scale-[1.02] transition-all shadow-xl shadow-emerald-600/25 flex items-center justify-center gap-2">
-                            RESERVAR POR WHATSAPP <i class="fa-brands fa-whatsapp text-lg"></i>
-                        </button>
-
-                        <div class="mt-6 pt-4 border-t border-slate-700/80 flex items-center justify-center gap-4 text-[9px] text-slate-400 font-bold uppercase">
-                            <span><i class="fa-solid fa-phone text-brand mr-1"></i> 937 631 302</span>
-                            <span>•</span>
-                            <span><i class="fa-solid fa-phone text-brand mr-1"></i> 946 638 348</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="field">
+          <label for="fDate">Fecha deseada</label>
+          <input type="date" id="fDate">
         </div>
-    </section>
-
-    <section id="proceso" class="py-20 bg-slate-900 border-y border-slate-800 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
-                <span class="text-amber-400 heading-font text-xs font-bold uppercase tracking-[0.3em] block mb-2">El Corazón de Nuestro Servicio</span>
-                <h2 class="heading-font text-3xl sm:text-4xl font-black italic text-white mb-4">EL ESTÁNDAR DETAIL2GO</h2>
-                <p class="text-slate-400 text-sm font-normal leading-relaxed">
-                    Un tratamiento cerámico mal aplicado se cae a los pocos meses. En Arequipa usamos la línea de productos líderes a nivel mundial para una preparación de superficie rigurosa y perfecta.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Step 1 -->
-                <div class="glass-card p-6 rounded-[2rem] relative" data-aos="fade-up" data-aos-delay="100">
-                    <span class="heading-font text-4xl text-slate-700/60 font-black absolute top-4 right-6">01</span>
-                    <div class="w-12 h-12 rounded-2xl bg-blue-950 text-brand flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-shower"></i>
-                    </div>
-                    <h4 class="heading-font text-sm text-white italic mb-2">Lavado Técnico & Ranuras</h4>
-                    <p class="text-xs text-slate-400 font-medium leading-relaxed">
-                        Eliminación manual de suciedad en emblemas y rejillas usando brochas de precisión y shampoos de pH neutro.
-                    </p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="glass-card p-6 rounded-[2rem] relative" data-aos="fade-up" data-aos-delay="200">
-                    <span class="heading-font text-4xl text-slate-700/60 font-black absolute top-4 right-6">02</span>
-                    <div class="w-12 h-12 rounded-2xl bg-blue-950 text-brand flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-hand-sparkles"></i>
-                    </div>
-                    <h4 class="heading-font text-sm text-white italic mb-2">Descontaminado Profundo</h4>
-                    <p class="text-xs text-slate-400 font-medium leading-relaxed">
-                        Descontaminado físico con <strong>MaxShine Clay Bar</strong> y lubricante especial <strong>CarPro Claylube</strong> para remover hollín y minerales incrustados.
-                    </p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="glass-card p-6 rounded-[2rem] relative" data-aos="fade-up" data-aos-delay="300">
-                    <span class="heading-font text-4xl text-slate-700/60 font-black absolute top-4 right-6">03</span>
-                    <div class="w-12 h-12 rounded-2xl bg-blue-950 text-brand flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-droplet-slash"></i>
-                    </div>
-                    <h4 class="heading-font text-sm text-white italic mb-2">Corrección Gota Seca</h4>
-                    <p class="text-xs text-slate-400 font-medium leading-relaxed">
-                        Eliminación de marcas de agua dura y lluvia ácida en cristales e insignias usando <strong>Vonixx Acidus Pro</strong>.
-                    </p>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="glass-card p-6 rounded-[2rem] relative" data-aos="fade-up" data-aos-delay="400">
-                    <span class="heading-font text-4xl text-slate-700/60 font-black absolute top-4 right-6">04</span>
-                    <div class="w-12 h-12 rounded-2xl bg-blue-950 text-brand flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-engine"></i>
-                    </div>
-                    <h4 class="heading-font text-sm text-white italic mb-2">Motor & Interior Verse</h4>
-                    <p class="text-xs text-slate-400 font-medium leading-relaxed">
-                        Limpieza profunda de motor y acondicionado protector de tableros/cuero con <strong>Vonixx Verse</strong> (acabado mate no grasoso).
-                    </p>
-                </div>
-
-            </div>
-
-            <!-- Technology Banner -->
-            <div class="mt-14 p-8 glass-card rounded-[2.5rem] flex flex-col md:flex-row items-center justify-between gap-8 border-amber-500/30 bg-gradient-to-r from-amber-950/40 via-slate-800 to-amber-950/40">
-                <div class="space-y-2 text-center md:text-left">
-                    <span class="text-amber-400 heading-font text-[10px] font-bold uppercase tracking-widest">Respaldo Internacional</span>
-                    <h3 class="heading-font text-xl text-white italic">TECNOLOGÍA VONIXX® & CARPRO®</h3>
-                    <p class="text-slate-400 text-xs font-normal max-w-xl">
-                        Formulaciones de nivel profesional con tecnología CarboSiloxy® creadas para soportar el clima árido y el fuerte sol radiante de Arequipa.
-                    </p>
-                </div>
-                <div class="flex items-center gap-4 flex-wrap justify-center">
-                    <div class="px-4 py-2.5 bg-slate-900 rounded-xl border border-amber-500/40 shadow-sm text-center">
-                        <span class="block text-white font-black text-xs">V-PAINT PRO</span>
-                        <span class="text-[8px] text-amber-400 uppercase font-bold">Garantía Certificada 3 Años</span>
-                    </div>
-                    <div class="px-4 py-2.5 bg-slate-900 rounded-xl border border-blue-500/40 shadow-sm text-center">
-                        <span class="block text-white font-black text-xs">SINERGY PAINT</span>
-                        <span class="text-[8px] text-brand uppercase font-bold">Coating Spray 12M</span>
-                    </div>
-                    <div class="px-4 py-2.5 bg-slate-900 rounded-xl border border-slate-700 shadow-sm text-center">
-                        <span class="block text-white font-black text-xs">REVELAX & VERSE</span>
-                        <span class="text-[8px] text-slate-400 uppercase font-bold">Prep & Acondicionador</span>
-                    </div>
-                </div>
-            </div>
+        <div class="field" id="placeField">
+          <label>¿Dónde se hace?</label>
+          <div class="opts" id="placeOpts"></div>
         </div>
-    </section>
-
-    <section class="py-16 bg-slate-950">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="glass-card bg-slate-900 p-8 sm:p-10 rounded-[3rem] border-slate-800 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-xl">
-                <div class="md:col-span-8 space-y-3">
-                    <span class="bg-blue-950 text-brand text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest border border-blue-800">Alianza Estratégica</span>
-                    <h3 class="heading-font text-2xl sm:text-3xl text-white italic">¿PREFIERES ATENCIÓN EN UN TALLER FÍSICO?</h3>
-                    <p class="text-slate-400 text-xs sm:text-sm font-normal leading-relaxed">
-                        Además de nuestro servicio insignia 100% a domicilio en la comodidad de tu cochera, contamos con un espacio técnico especializado gracias a nuestra alianza estratégica con <strong>FIRSTSTOP - Mecánica Express El Chaval</strong> en Arequipa.
-                    </p>
-                </div>
-                <div class="md:col-span-4 flex flex-col items-center md:items-end justify-center gap-3">
-                    <a href="#reserva" onclick="setLocationModality('taller')" class="bg-brand text-white hover:bg-brandDark px-8 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all shadow-lg shadow-brand/20">
-                        Reservar en Taller
-                    </a>
-                    <span class="text-[10px] text-slate-400 font-bold uppercase"><i class="fa-solid fa-location-dot text-brand mr-1"></i> Arequipa, Perú</span>
-                </div>
-            </div>
+        <div class="field" id="motorField" style="display:none">
+          <label>Adicional</label>
+          <label class="opt"><input type="checkbox" id="fMotor"><span>Lavado y detallado de motor <small id="motorPrice"></small></span></label>
         </div>
-    </section>
+      </div>
 
-    <footer class="py-16 bg-slate-950 text-slate-500 text-center border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-6">
-            <a href="#" class="heading-font text-2xl font-black italic text-white inline-block">DETAIL<span class="text-brand">2GO</span></a>
-            <p class="text-amber-400 heading-font text-xs uppercase tracking-[0.2em] mt-3 font-bold">"No vendemos lavados, te regalamos TIEMPO"</p>
-            <p class="text-[10px] text-slate-400 uppercase tracking-[0.4em] mt-1 font-bold">Estética Automotriz A Domicilio • Arequipa</p>
-            
-            <div class="flex justify-center gap-5 mt-8">
-                <a href="https://www.instagram.com/detail2.go/" target="_blank" class="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-brand hover:scale-110 transition-all text-lg"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@detail2go_?" target="_blank" class="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-brand hover:scale-110 transition-all text-lg"><i class="fa-brands fa-tiktok"></i></a>
-                <a href="https://wa.me/51937631302" target="_blank" class="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-emerald-600 hover:scale-110 transition-all text-lg"><i class="fa-brands fa-whatsapp"></i></a>
-            </div>
+      <aside class="summary" aria-live="polite">
+        <span class="k">Tu selección</span>
+        <div class="svc" id="sSvc">—</div>
+        <div class="tot" id="sTot">S/ 0</div>
+        <dl>
+          <div><dt>Vehículo</dt><dd id="sVeh"></dd></div>
+          <div><dt>Lugar</dt><dd id="sPlace"></dd></div>
+        </dl>
+        <a href="#" class="btn btn-wa" id="sendWa">Reservar por WhatsApp</a>
+        <small>Confirmamos disponibilidad por WhatsApp. No pagas nada ahora.</small>
+      </aside>
+    </div>
 
-            <div class="mt-10 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-[10px] text-slate-400 font-bold uppercase gap-4">
-                <p>Contacto: Alejandro Benavides (937 631 302) | Luis Alcázar (946 638 348)</p>
-                <p class="italic text-slate-300">"Nosotros limpiamos hasta lo que no ves"</p>
-            </div>
-        </div>
-    </footer>
+    <div class="contact" style="margin-top:36px">
+      <a href="#" data-wa="alejandro"><small>Alejandro Benavides</small><b>937 631 302</b></a>
+      <a href="#" data-wa="luis"><small>Luis Alcázar</small><b>946 638 348</b></a>
+    </div>
+  </div>
+</section>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            once: true
-        });
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <div class="disp" style="font-size:26px;color:#fff">DETAIL<span style="color:var(--azul)">2GO</span></div>
+        <p class="lm" style="margin-top:6px">“No vendemos lavados. Te regalamos tiempo.”</p>
+        <p style="margin-top:6px">Estética automotriz · Arequipa, Perú</p>
+      </div>
+      <div class="social">
+        <a href="https://www.instagram.com/detail2.go/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@detail2go_?" target="_blank" rel="noopener">TikTok</a>
+        <a href="#" data-wa="hola">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
-        const STANDARD_PRICES = {
-            Auto: { premium: { p: 90, o: 130 }, interior: { p: 35, o: 55 }, exterior: { p: 25, o: 45 }, combo: { p: 55 } },
-            SUV: { premium: { p: 100, o: 150 }, interior: { p: 40, o: 65 }, exterior: { p: 30, o: 50 }, combo: { p: 65 } }
-        };
+<div class="fab" id="fab">
+  <span id="fabTxt">Servicio<b>S/ 0</b></span>
+  <a href="#reserva" class="btn btn-wa">Reservar</a>
+</div>
 
-        const CERAMIC_PRICES = {
-            ceramic_pro3y: { name: 'Ceramic Pro 3Y (Garantía 3 Años)', price: 750 },
-            ceramic_start: { name: 'Ceramic Start (12 Meses)', price: 600 },
-            ceramic_elite: { name: 'Ceramic Elite (Garantía 3 Años High-End)', price: 800 }
-        };
+<script>
+/* ============================================================
+   CONFIGURACIÓN: aquí cambias precios, teléfonos y textos.
+   p = precio, o = precio "antes" (tachado, opcional)
+   ============================================================ */
+const CONTACT = {
+  alejandro: '51937631302',
+  luis: '51946638348'
+};
+const MOTOR_EXTRA = { sedan: 15, suv: 20 };
 
-        const EXTRAS_DEF = [
-            { id: 'motor', name: 'Lavado & Detallado de Motor', icon: 'fa-engine' }
-        ];
+const PRICES = {
+  sedan: { premium:{p:90},  combo:{p:55}, interior:{p:35}, exterior:{p:25}, faros:{p:70,o:100} },
+  suv:   { premium:{p:100}, combo:{p:65}, interior:{p:40}, exterior:{p:30}, faros:{p:70,o:100} }
+};
+const CERAMIC = {
+  ceramic_start: { p:400 },
+  ceramic_pro:   { p:600, o:900 },
+  ceramic_elite: { p:650 }
+};
 
-        let currentCategory = 'standard';
-        let currentVehicle = 'Auto';
-        let currentService = 'premium';
-        let locationModality = 'domicilio';
-        let activeExtras = [];
+const SERVICES = [
+  { id:'premium', cat:'lavado', name:'Detailing completo', badge:'Más elegido',
+    desc:'Limpieza profunda y restauración, por dentro y por fuera.',
+    items:['Lavado Snow Foam y lavado de motor','Descontaminado y sellado','Limpieza de ranuras, emblemas y llantas','Limpieza completa del interior','Restauración de plásticos y acondicionamiento UV'],
+    note:'No incluye pulido de pintura.' },
+  { id:'combo', cat:'lavado', name:'Interior + exterior',
+    desc:'Lavado completo nivel estándar.', items:['Lavado exterior Snow Foam','Aspirado y limpieza del interior'] },
+  { id:'interior', cat:'lavado', name:'Interior',
+    desc:'Aspirado industrial y limpieza técnica.', items:['Aspirado industrial','Limpieza y desinfección de plásticos'] },
+  { id:'exterior', cat:'lavado', name:'Exterior',
+    desc:'Lavado y brillo.', items:['Lavado Snow Foam','Aros e hidratación de neumáticos'] },
+  { id:'faros', cat:'lavado', name:'Restauración de faros', badge:'Promo',
+    desc:'Recupera la luz de faros opacos o amarillentos.', items:['Ambos faros','Servicio a domicilio'] },
 
-        function switchCategory(cat) {
-            currentCategory = cat;
-            
-            const tabCeramic = document.getElementById('tab-ceramic');
-            const tabStandard = document.getElementById('tab-standard');
-            const catCeramicContainer = document.getElementById('cat-ceramic-container');
-            const catStandardContainer = document.getElementById('cat-standard-container');
+  { id:'ceramic_start', cat:'ceramico', name:'Ceramic Start', dur:'Hasta 12 meses',
+    desc:'La entrada al cerámico: pulido de 1 paso y protección en spray.',
+    items:['Pulido de 1 paso (Vonixx V40)','Protección Vonixx Sinergy Paint','Hidrofobia contra polvo y sol','Detallado completo incluido'] },
+  { id:'ceramic_pro', cat:'ceramico', name:'Ceramic Pro 3Y', dur:'Hasta 3 años', badge:'Más vendido',
+    desc:'Corrección de pintura y recubrimiento vitrificado.',
+    items:['Pulido de 2 pasos (Vonixx V40)','Recubrimiento Vonixx V-Paint Pro','Hasta 3 años con el mantenimiento adecuado','Detallado completo incluido'] },
+  { id:'ceramic_elite', cat:'ceramico', name:'Ceramic Elite 3Y', dur:'Hasta 3 años · Doble capa',
+    desc:'Máximo brillo y la mayor repelencia al polvo.',
+    items:['Pulido de 3 pasos (Vonixx V40 + V30)','V-Paint Pro + top coat Sinergy Paint','Sellado cerámico en plásticos exteriores','Detallado completo incluido'] }
+];
 
-            if (cat === 'ceramic') {
-                tabCeramic.className = 'tab-btn active-tab px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 whitespace-nowrap';
-                tabStandard.className = 'tab-btn text-slate-400 hover:text-white px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 whitespace-nowrap';
-                catCeramicContainer.classList.remove('hidden');
-                catStandardContainer.classList.add('hidden');
-                setService('ceramic_pro3y');
-            } else {
-                tabStandard.className = 'tab-btn active-tab px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 whitespace-nowrap';
-                tabCeramic.className = 'tab-btn text-slate-400 hover:text-white px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 whitespace-nowrap';
-                catStandardContainer.classList.remove('hidden');
-                catCeramicContainer.classList.add('hidden');
-                setService('premium');
-            }
-        }
+const PLACES = {
+  domicilio: { label:'A domicilio (tu cochera)', short:'A domicilio' },
+  sede:      { label:'Sede Detail2Go · Sachaca', short:'Sede Sachaca', sub:'Los cerámicos se hacen aquí' },
+  taller:    { label:'FirstStop · Mecánica Express El Chaval', short:'FirstStop', sub:'Taller aliado' }
+};
+/* ============================================================ */
 
-        function setVehicle(v) {
-            currentVehicle = v;
-            document.getElementById('v-auto').className = `glass-card p-4 rounded-[2rem] cursor-pointer ${v==='Auto'?'active-card':''}`;
-            document.getElementById('v-suv').className = `glass-card p-4 rounded-[2rem] cursor-pointer ${v==='SUV'?'active-card':''}`;
-            document.getElementById('sum-vehicle').innerText = v === 'Auto' ? 'AUTO SEDÁN / HATCHBACK' : 'SUV / CAMIONETA';
-            
-            renderExtras();
-            updateUI();
-        }
+const state = { cat:'lavado', veh:'sedan', svc:'premium', place:'domicilio' };
+const $ = s => document.querySelector(s);
+const svcById = id => SERVICES.find(s => s.id === id);
+const isCer = id => id.startsWith('ceramic');
+const priceOf = id => isCer(id) ? CERAMIC[id] : PRICES[state.veh][id];
+const money = n => 'S/ ' + n;
 
-        function setService(s) {
-            currentService = s;
+function renderCards(){
+  const list = SERVICES.filter(s => s.cat === state.cat);
+  $('#cards').innerHTML = list.map(s => {
+    const pr = priceOf(s.id);
+    const cer = s.cat === 'ceramico';
+    return `
+    <button type="button" class="card ${cer?'cer':''}" data-id="${s.id}" aria-pressed="${state.svc===s.id}">
+      ${s.badge ? `<span class="badge">${s.badge}</span>` : ''}
+      <div>
+        ${s.dur ? `<div class="dur">${s.dur}</div>` : ''}
+        <h3>${s.name}</h3>
+        <p class="desc">${s.desc}</p>
+      </div>
+      <div class="price-row"><span class="price">${money(pr.p)}</span>${pr.o ? `<span class="old">${money(pr.o)}</span>` : ''}</div>
+      <ul>${s.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      ${s.note ? `<p class="note">${s.note}</p>` : ''}
+      <span class="pick">${state.svc===s.id ? '✓ Seleccionado' : 'Elegir'}</span>
+    </button>`;
+  }).join('');
 
-            ['premium', 'interior', 'exterior', 'combo'].forEach(id => {
-                const el = document.getElementById(`s-${id}`);
-                if (el) el.className = `glass-card p-6 rounded-[2rem] cursor-pointer ${id === s ? 'active-card' : ''}`;
-            });
-            const sPremium = document.getElementById('s-premium');
-            if (sPremium) sPremium.className = `glass-card p-6 sm:p-8 rounded-[2.5rem] cursor-pointer ${currentService === 'premium' ? 'active-card' : ''}`;
+  const cer = state.cat === 'ceramico';
+  $('#where').innerHTML = cer
+    ? `📍 <span><b>Los cerámicos no son a domicilio.</b> Se hacen en nuestra sede en Sachaca o en FirstStop, tú eliges.</span>`
+    : `🏠 <span><b>Te atendemos en tu cochera.</b> Solo necesitas punto de agua y energía eléctrica.</span>`;
+  $('#promoBox').innerHTML = cer
+    ? `<div class="promo">🎁 <b>Promo navideña:</b> Ceramic Pro 3Y a ${money(CERAMIC.ceramic_pro.p)} (antes ${money(CERAMIC.ceramic_pro.o)}) con detallado y restauración de faros de regalo.</div>`
+    : '';
+  $('#hint').textContent = cer
+    ? 'Precios referenciales para sedán. En SUV y camionetas el precio puede variar: consúltanos.'
+    : '';
+  $('#vehSeg').style.display = cer ? 'none' : '';
+}
 
-            ['ceramic_pro3y', 'ceramic_start', 'ceramic_elite'].forEach(id => {
-                const el = document.getElementById(`s-${id}`);
-                if (el) {
-                    if (id === s) {
-                        el.className = 'glass-card-ceramic p-6 sm:p-8 rounded-[2.5rem] cursor-pointer active-ceramic-card relative overflow-hidden group';
-                    } else {
-                        el.className = 'glass-card-ceramic p-6 sm:p-8 rounded-[2.5rem] cursor-pointer group';
-                    }
-                }
-            });
+function renderBook(){
+  const s = svcById(state.svc), cer = isCer(s.id);
+  // lugar
+  const allowed = cer ? ['sede','taller'] : ['domicilio'];
+  if (!allowed.includes(state.place)) state.place = allowed[0];
+  $('#placeOpts').innerHTML = allowed.map(k => `
+    <label class="opt"><input type="radio" name="place" value="${k}" ${state.place===k?'checked':''}>
+    <span>${PLACES[k].label}${PLACES[k].sub ? `<small>${PLACES[k].sub}</small>` : ''}</span></label>`).join('');
+  document.querySelectorAll('input[name=place]').forEach(r => r.addEventListener('change', e => { state.place = e.target.value; renderBook(); }));
 
-            if (currentCategory === 'ceramic' || s === 'premium') {
-                activeExtras = [];
-            }
+  // adicional motor: solo interior / exterior / combo
+  const motorOk = ['interior','exterior','combo'].includes(s.id);
+  $('#motorField').style.display = motorOk ? '' : 'none';
+  if (!motorOk) $('#fMotor').checked = false;
+  $('#motorPrice').textContent = '+ ' + money(MOTOR_EXTRA[state.veh]);
 
-            const names = { 
-                ceramic_pro3y: 'CERAMIC PRO 3Y (GARANTÍA 3 AÑOS)',
-                ceramic_start: 'CERAMIC START (12 MESES)',
-                ceramic_elite: 'CERAMIC ELITE (GARANTÍA 3 AÑOS)',
-                premium: 'FULL DETAIL PREMIUM', 
-                interior: 'INTERIOR DETAIL', 
-                exterior: 'EXTERIOR GLOSS', 
-                combo: 'COMBO INT + EXT' 
-            };
-            
-            document.getElementById('sum-service').innerText = names[s];
-            
-            renderExtras();
-            updateUI();
-        }
+  // resumen
+  const motor = motorOk && $('#fMotor').checked ? MOTOR_EXTRA[state.veh] : 0;
+  const total = priceOf(s.id).p + motor;
+  $('#sSvc').textContent = s.name + (motor ? ' + motor' : '');
+  $('#sTot').textContent = money(total);
+  $('#sVeh').textContent = cer ? 'Sedán (ref.)' : (state.veh === 'sedan' ? 'Sedán / Hatchback' : 'SUV / Camioneta');
+  $('#sPlace').textContent = PLACES[state.place].short;
+  $('#fabTxt').innerHTML = `${s.name}<b>${money(total)}</b>`;
+  return { s, total, motor };
+}
 
-        function setLocationModality(mod) {
-            locationModality = mod;
-            const domEl = document.getElementById('loc-domicilio');
-            const tallEl = document.getElementById('loc-taller');
-            
-            if (mod === 'domicilio') {
-                domEl.className = 'glass-card p-5 rounded-[2rem] cursor-pointer active-card flex items-start gap-4';
-                tallEl.className = 'glass-card p-5 rounded-[2rem] cursor-pointer flex items-start gap-4';
-                document.getElementById('sum-modality').innerHTML = '<i class="fa-solid fa-house text-blue-400 mr-1"></i> A Domicilio (En Cochera)';
-            } else {
-                tallEl.className = 'glass-card p-5 rounded-[2rem] cursor-pointer active-card flex items-start gap-4';
-                domEl.className = 'glass-card p-5 rounded-[2rem] cursor-pointer flex items-start gap-4';
-                document.getElementById('sum-modality').innerHTML = '<i class="fa-solid fa-warehouse text-blue-400 mr-1"></i> Local Taller FirstStop';
-            }
-        }
+function refresh(){ renderCards(); renderBook(); }
 
-        function toggleExtra(id) {
-            if (currentCategory === 'ceramic' || currentService === 'premium') return;
+function waLink(text){ return `https://wa.me/${CONTACT.alejandro}?text=${encodeURIComponent(text)}`; }
 
-            if (activeExtras.includes(id)) {
-                activeExtras = activeExtras.filter(x => x !== id);
-            } else {
-                activeExtras.push(id);
-            }
-            renderExtras();
-            updateUI();
-        }
+function sendBooking(e){
+  e.preventDefault();
+  const name = $('#fName').value.trim();
+  if (!name){ $('#fName').focus(); $('#fName').scrollIntoView({block:'center'}); $('#fName').placeholder = 'Escribe tu nombre para continuar'; return; }
+  const { s, total, motor } = renderBook();
+  const car = $('#fCar').value.trim() || 'No especificado';
+  const date = $('#fDate').value || 'A coordinar';
+  const veh = isCer(s.id) ? 'Sedán (precio referencial)' : (state.veh === 'sedan' ? 'Sedán / Hatchback' : 'SUV / Camioneta');
+  const msg = [
+    '*RESERVA DETAIL2GO*', '',
+    `*Cliente:* ${name}`,
+    `*Auto:* ${car}`,
+    `*Servicio:* ${s.name}${motor ? ' + lavado de motor' : ''}`,
+    `*Vehículo:* ${veh}`,
+    `*Lugar:* ${PLACES[state.place].label}`,
+    `*Fecha deseada:* ${date}`,
+    `*Total estimado:* ${money(total)}`
+  ].join('\n');
+  window.open(waLink(msg), '_blank', 'noopener');
+}
 
-        function getExtraPrice(id) {
-            return currentVehicle === 'SUV' ? 20 : 15;
-        }
+// eventos
+document.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (card){ state.svc = card.dataset.id; refresh(); return; }
 
-        function renderExtras() {
-            const grid = document.getElementById('extras-grid');
-            const isCeramicOrPremium = currentCategory === 'ceramic' || currentService === 'premium';
-            
-            grid.innerHTML = EXTRAS_DEF.map(e => {
-                const price = getExtraPrice(e.id);
-                const isActive = activeExtras.includes(e.id);
-                const disabledClass = isCeramicOrPremium ? 'disabled' : '';
-                const activeClass = isActive ? 'active' : '';
+  const cat = e.target.closest('[data-cat]');
+  if (cat){
+    state.cat = cat.dataset.cat;
+    document.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', b === cat));
+    state.svc = state.cat === 'ceramico' ? 'ceramic_pro' : 'premium';
+    state.place = state.cat === 'ceramico' ? 'sede' : 'domicilio';
+    refresh(); return;
+  }
+  const veh = e.target.closest('[data-veh]');
+  if (veh){
+    state.veh = veh.dataset.veh;
+    document.querySelectorAll('[data-veh]').forEach(b => b.setAttribute('aria-pressed', b === veh));
+    refresh(); return;
+  }
+  const wa = e.target.closest('[data-wa]');
+  if (wa){
+    e.preventDefault();
+    const who = wa.dataset.wa === 'luis' ? CONTACT.luis : CONTACT.alejandro;
+    const txt = wa.dataset.wa === 'hola' ? 'Hola Detail2Go, quiero información.' : 'Hola, quiero reservar con Detail2Go.';
+    window.open(`https://wa.me/${who}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+  }
+});
+$('#sendWa').addEventListener('click', sendBooking);
+$('#fMotor').addEventListener('change', renderBook);
 
-                return `
-                    <div onclick="toggleExtra('${e.id}')" 
-                         class="extra-badge p-5 rounded-[1.8rem] cursor-pointer flex justify-between items-center ${activeClass} ${disabledClass}">
-                        <div class="flex flex-col text-left">
-                            <span class="text-[10px] font-black uppercase tracking-widest">${e.name}</span>
-                            ${isCeramicOrPremium ? '<span class="text-[8px] text-brand font-bold uppercase mt-0.5">Ya Incluido en tu paquete</span>' : ''}
-                        </div>
-                        <span class="heading-font text-xs">${isCeramicOrPremium ? 'INC' : '+ S/' + price}</span>
-                    </div>
-                `;
-            }).join('');
+// fecha mínima = mañana
+(function(){
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  const iso = d.toISOString().split('T')[0];
+  $('#fDate').min = iso; $('#fDate').value = iso;
+})();
 
-            const sumDiv = document.getElementById('sum-extras');
-            sumDiv.innerHTML = activeExtras.map(id => {
-                const e = EXTRAS_DEF.find(x => x.id === id);
-                return `<span class="bg-blue-500/20 text-blue-300 px-2.5 py-0.5 rounded-full font-black text-[9px]">+ ${e.name}</span>`;
-            }).join('');
-        }
+// ocultar barra fija cuando ya estás en la reserva
+const fab = $('#fab');
+new IntersectionObserver(en => { fab.style.visibility = en[0].isIntersecting ? 'hidden' : 'visible'; }, { threshold: .15 }).observe($('#reserva'));
 
-        function updateUI() {
-            const stdData = STANDARD_PRICES[currentVehicle];
-            document.getElementById('p-premium-price').innerText = `S/${stdData.premium.p}`;
-            document.getElementById('p-premium-old').innerText = `S/${stdData.premium.o}`;
-            document.getElementById('p-interior-price').innerText = `S/${stdData.interior.p}`;
-            document.getElementById('p-exterior-price').innerText = `S/${stdData.exterior.p}`;
-            document.getElementById('p-combo-price').innerText = `S/${stdData.combo.p}`;
-            
-            let total = 0;
-            if (currentCategory === 'ceramic') {
-                total = CERAMIC_PRICES[currentService].price;
-            } else {
-                total = stdData[currentService].p;
-                activeExtras.forEach(id => {
-                    total += getExtraPrice(id);
-                });
-            }
-            
-            document.getElementById('final-total').innerText = `S/${total}`;
-        }
-
-        function updateCarModelSummary() {
-            const modelVal = document.getElementById('form-model').value.trim();
-            const wrap = document.getElementById('sum-car-model-wrap');
-            const target = document.getElementById('sum-car-model');
-            if (modelVal) {
-                target.innerText = modelVal.toUpperCase();
-                wrap.classList.remove('hidden');
-            } else {
-                wrap.classList.add('hidden');
-            }
-        }
-
-        function sendWhatsApp() {
-            const name = document.getElementById('form-name').value;
-            if (!name) return alert("Por favor, ingresa tu nombre completo para continuar.");
-            
-            const carModel = document.getElementById('form-model').value.trim() || "No especificado";
-            const date = document.getElementById('form-date').value || "A coordinar";
-            const modalityStr = locationModality === 'domicilio' ? 'A Domicilio (En Cochera)' : 'Local Taller Aliado (FIRSTSTOP)';
-            
-            let extraInfo = "";
-            if (currentCategory === 'ceramic') {
-                extraInfo = `*Incluye:* Pulido Completo + Detallado Completo + Lavado de Motor%0A`;
-                if (currentService === 'ceramic_pro3y' || currentService === 'ceramic_elite') {
-                    extraInfo += `*Garantía:* Certificado 3 Años de Protección%0A`;
-                }
-            } else if (currentService === 'premium') {
-                extraInfo = `*Incluye:* Detallado Técnico Completo y Limpieza de Motor%0A`;
-            } else if (activeExtras.length) {
-                extraInfo = `*Extras:* ${activeExtras.map(id => EXTRAS_DEF.find(x => x.id === id).name).join(', ')}%0A`;
-            }
-            
-            const msg = `*RESERVA DETAIL2GO*%0A%0A*Cliente:* ${name}%0A*Modelo/Marca Auto:* ${carModel}%0A*Categoría:* ${currentCategory === 'ceramic' ? 'Tratamiento Cerámico High-End' : 'Detallado Estándar'}%0A*Servicio:* ${document.getElementById('sum-service').innerText}%0A*Tipo Vehículo:* ${currentVehicle}%0A*Modalidad:* ${modalityStr}%0A${extraInfo}*Total Estimado:* ${document.getElementById('final-total').innerText}%0A*Fecha Deseada:* ${date}`;
-            
-            window.open(`https://wa.me/51937631302?text=${msg}`, '_blank');
-        }
-
-        window.onload = () => {
-            const tomorrow = new Date();
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            document.getElementById('form-date').value = tomorrow.toISOString().split('T')[0];
-
-            setVehicle('Auto');
-            switchCategory('standard');
-        };
-    </script>
+refresh();
+</script>
 </body>
 </html>
