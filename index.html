@@ -134,7 +134,7 @@ section{padding:72px 0}
 
 
 /* RESULTADOS Y PRODUCTOS */
-.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:820px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;padding-bottom:10px;margin:0 -20px;padding-left:20px;padding-right:20px}.vids figure{scroll-snap-align:start}}
 .vids figure{position:relative;border-radius:var(--r);overflow:hidden;background:var(--noche);aspect-ratio:9/16}
 .vids video{width:100%;height:100%;object-fit:cover;display:block}
@@ -162,6 +162,20 @@ body.navidad .xmas-bar{display:block}
 .xmas-foot{display:none;margin-top:2px;color:var(--ambar);font-weight:700}
 body.navidad .xmas-foot{display:block}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
+
+
+.lights{position:absolute;left:0;right:0;top:0;height:22px;display:none;justify-content:space-around;align-items:flex-start;pointer-events:none;z-index:1;padding:0 10px}
+.lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:1px;background:rgba(255,255,255,.18)}
+.lights i{position:relative;top:3px;width:7px;height:10px;border-radius:50% 50% 55% 55%;margin-top:2px;background:var(--c);box-shadow:0 0 8px 1px var(--c);opacity:.85;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+body.navidad .lights{display:flex}
+.gift{display:none;align-items:center;gap:8px;margin-bottom:18px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FFD98A;background:rgba(110,31,44,.55);border:1px solid rgba(255,217,138,.35);padding:7px 14px;border-radius:999px}
+body.navidad .gift{display:inline-flex}
+.gift-tag{display:none;font-size:12px;font-weight:700;color:#8C1D2C;background:#FBE3E6;border-radius:10px;padding:8px 12px}
+body.navidad .gift-tag{display:block}
+body.navidad .promo{border-left:5px solid #B3303F}
+body.navidad footer{border-top:3px solid #6E1F2C}
+@media(prefers-reduced-motion:reduce){.lights i{animation:none;opacity:.8}}
 
 /* CONTACTO / FOOTER */
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -206,7 +220,9 @@ footer .lm{color:var(--ambar);font-weight:700}
 
 <header class="hero">
   <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="lights" id="lights" aria-hidden="true"></div>
   <div class="wrap">
+    <span class="gift">🎁 Promo navideña · Pro 3Y con regalo</span>
     <p class="eyebrow" style="color:#8FB6EE">Arequipa · Productos Vonixx</p>
     <h1 class="disp" style="margin-top:10px">Tu auto impecable,<br><span>sin salir de casa</span></h1>
     <p class="lema">“No vendemos lavados. Te regalamos tiempo.”</p>
@@ -271,6 +287,10 @@ footer .lm{color:var(--ambar);font-weight:700}
         <video muted loop playsinline preload="none" poster="media/swift.jpg" data-src="media/swift.mp4" aria-label="Resultado en un Suzuki Swift"></video>
         <figcaption>Suzuki Swift<small>Resultado final</small></figcaption>
       </figure>
+      <figure>
+        <video muted loop playsinline preload="none" poster="media/i20.jpg" data-src="media/i20.mp4" aria-label="Resultado en un Hyundai i20"></video>
+        <figcaption>Hyundai i20<small>Resultado final</small></figcaption>
+      </figure>
     </div>
 
   </div>
@@ -302,7 +322,7 @@ footer .lm{color:var(--ambar);font-weight:700}
     <div class="steps">
       <div class="step"><h3>Eliges y nos escribes</h3><p>Selecciona el servicio, tu auto y la fecha. Se abre WhatsApp con todo listo.</p></div>
       <div class="step"><h3>Confirmamos fecha</h3><p>Te respondemos con disponibilidad y la hora exacta.</p></div>
-      <div class="step"><h3>Vamos o nos visitas</h3><p>Lavado, detailing y faros: llegamos a tu cochera. Cerámico: en Sachaca o FirstStop.</p></div>
+      <div class="step"><h3>Vamos o nos visitas</h3><p>Lavado, detailing y faros: llegamos a tu cochera. Cerámico: en Tío Grande (Sachaca) o en FirstStop (JLByR, cerca del Parque Lambramani).</p></div>
     </div>
   </div>
 </section>
@@ -383,6 +403,7 @@ footer .lm{color:var(--ambar);font-weight:700}
         <p class="lm" style="margin-top:6px">“No vendemos lavados. Te regalamos tiempo.”</p>
         <p style="margin-top:6px">Estética automotriz · Arequipa, Perú</p>
         <p style="margin-top:2px">Sede: Tío Grande, Sachaca</p>
+        <p style="margin-top:2px">FirstStop: JLByR (José Luis Bustamante y Rivero), cerca del Parque Lambramani</p>
         <p class="xmas-foot">Felices fiestas desde Detail2Go 🎄</p>
       </div>
       <div class="social">
@@ -449,7 +470,7 @@ const SERVICES = [
 const PLACES = {
   domicilio: { label:'A domicilio (tu cochera)', short:'A domicilio' },
   sede:      { label:'Sede Detail2Go · Tío Grande, Sachaca', short:'Sede Sachaca', sub:'Tío Grande, Sachaca. Los cerámicos se hacen aquí' },
-  taller:    { label:'FirstStop · Mecánica Express El Chaval', short:'FirstStop', sub:'Taller aliado' }
+  taller:    { label:'FirstStop · Mecánica Express El Chaval (JLByR, cerca del Parque Lambramani)', short:'FirstStop · JLByR', sub:'Taller aliado en JLByR (José Luis Bustamante y Rivero), cerca del Parque Lambramani' }
 };
 /* ============================================================ */
 
@@ -476,13 +497,14 @@ function renderCards(){
       <div class="price-row"><span class="price">${money(pr.p)}</span>${pr.o ? `<span class="old">${money(pr.o)}</span>` : ''}</div>
       <ul>${s.items.map(i => `<li>${i}</li>`).join('')}</ul>
       ${s.note ? `<p class="note">${s.note}</p>` : ''}
+      ${s.id==='ceramic_pro' ? '<span class="gift-tag">🎁 Navidad: detallado + restauración de faros de regalo</span>' : ''}
       <span class="pick">${state.svc===s.id ? '✓ Seleccionado' : 'Elegir'}</span>
     </button>`;
   }).join('');
 
   const cer = state.cat === 'ceramico';
   $('#where').innerHTML = cer
-    ? `📍 <span><b>Los cerámicos no son a domicilio.</b> Se hacen en nuestra sede en Tío Grande, Sachaca, o en FirstStop. Tú eliges.</span>`
+    ? `📍 <span><b>Los cerámicos no son a domicilio.</b> Se hacen en nuestra sede en Tío Grande, Sachaca, o en FirstStop (JLByR, cerca del Parque Lambramani). Tú eliges.</span>`
     : `🏠 <span><b>Te atendemos en tu cochera.</b> Solo necesitas punto de agua y energía eléctrica.</span>`;
   $('#promoBox').innerHTML = cer
     ? `<div class="promo">🎁 <b>Promo navideña:</b> Ceramic Pro 3Y a ${money(CERAMIC[state.veh].ceramic_pro.p)} (antes ${money(CERAMIC[state.veh].ceramic_pro.o)}) con detallado y restauración de faros de regalo.</div>`
@@ -605,11 +627,18 @@ new IntersectionObserver(en => { fab.style.visibility = en[0].isIntersecting ? '
 if (NAVIDAD){
   document.body.classList.add('navidad');
   const snow = $('#snow');
-  for (let i = 0; i < 26; i++){
-    const f = document.createElement('i'), z = 2 + Math.random() * 3;
-    f.style.cssText = `left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${(.25+Math.random()*.35).toFixed(2)};` +
+  for (let i = 0; i < 42; i++){
+    const f = document.createElement('i'), z = 2 + Math.random() * 3.5;
+    f.style.cssText = `left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${(.3+Math.random()*.4).toFixed(2)};` +
       `animation-duration:${(10+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;--dx:${(Math.random()*60-30).toFixed(0)}px`;
     snow.appendChild(f);
+  }
+  const L = $('#lights'), cols = ['#E24B5B','#FFB938','#3FB872','#6FA8EE'];
+  const n = Math.round(Math.min(window.innerWidth, 1400) / 46);
+  for (let i = 0; i < n; i++){
+    const b = document.createElement('i');
+    b.style.cssText = `--c:${cols[i % cols.length]};animation-delay:-${(i * .55 % 3.2).toFixed(2)}s`;
+    L.appendChild(b);
   }
 }
 
