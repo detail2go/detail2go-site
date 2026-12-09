@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --noche:#060B16; --acero:#0E1A2F; --azul:#2E7DD7; --azul-osc:#1F63B3; --azul-suave:#EAF2FC;
-  --ambar:#FFB938; --ambar-suave:#FFF4DC; --tinta:#0B1424; --gris:#5B667A; --linea:#E3E8EF; --fondo:#F6F8FB; --blanco:#fff; --verde:#1FA855;
+  --noche:#060B16; --acero:#0E1A2F; --azul:#2E7DD7; --azul-osc:#1F63B3; --azul-suave:#D9E6F6;
+  --ambar:#FFB938; --ambar-suave:#F7E8C6; --tinta:#0B1424; --gris:#4E596C; --linea:#C9D0DA; --fondo:#DFE4EB; --blanco:#EBEEF2; --card:#F5F6F8; --verde:#1FA855;
   --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -37,7 +37,7 @@ h2.disp{font-size:clamp(30px,5vw,46px)}
 :focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
 
 /* NAV */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+nav{position:sticky;top:0;z-index:50;background:rgba(235,238,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{height:44px;width:auto}
@@ -70,7 +70,7 @@ section{padding:72px 0}
 
 /* CONTROLES */
 .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:26px}
-.seg{display:inline-flex;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:4px;gap:2px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--linea);border-radius:999px;padding:4px;gap:2px}
 .seg button{padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;color:var(--gris)}
 .seg button[aria-pressed="true"]{background:var(--noche);color:#fff}
 .seg.veh button[aria-pressed="true"]{background:var(--azul)}
@@ -79,7 +79,7 @@ section{padding:72px 0}
 
 /* CARDS DE SERVICIO */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{background:#fff;border:2px solid var(--linea);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;transition:border-color .15s,box-shadow .15s;text-align:left;width:100%}
+.card{background:var(--card);border:2px solid var(--linea);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;transition:border-color .15s,box-shadow .15s;text-align:left;width:100%}
 .card:hover{border-color:#C5D6EE}
 .card[aria-pressed="true"]{border-color:var(--azul);box-shadow:0 10px 30px rgba(46,125,215,.15)}
 .badge{position:absolute;top:-12px;left:20px;background:var(--ambar);color:var(--noche);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
@@ -93,16 +93,16 @@ section{padding:72px 0}
 .card li{display:flex;gap:9px;align-items:flex-start}
 .card li::before{content:"";flex:0 0 18px;height:18px;margin-top:2px;border-radius:50%;background:var(--azul-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E7DD7' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
 .card .note{font-size:12px;color:var(--gris);border-top:1px dashed var(--linea);padding-top:10px}
-.pick{margin-top:auto;padding:12px;border-radius:12px;background:var(--fondo);font-weight:700;font-size:14px;text-align:center;color:var(--azul)}
+.pick{margin-top:auto;padding:12px;border-radius:12px;background:#E3E8EF;font-weight:700;font-size:14px;text-align:center;color:var(--azul)}
 .card[aria-pressed="true"] .pick{background:var(--azul);color:#fff}
 .card.cer[aria-pressed="true"]{border-color:var(--ambar);box-shadow:0 10px 30px rgba(255,185,56,.22)}
 .card.cer[aria-pressed="true"] .pick{background:var(--ambar);color:var(--noche)}
-.promo{background:var(--ambar-suave);border:1px solid #F5D58E;border-radius:14px;padding:14px 18px;font-size:14px;margin-bottom:20px}
+.promo{background:var(--ambar-suave);border:1px solid #E3C77F;border-radius:14px;padding:14px 18px;font-size:14px;margin-bottom:20px}
 .hint{font-size:13px;color:var(--gris);margin-top:16px}
 
 /* PASOS */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
-.step{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:24px;counter-increment:s}
+.step{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:24px;counter-increment:s}
 .step::before{content:counter(s,decimal-leading-zero);font-family:'Anton',sans-serif;font-size:34px;color:var(--azul)}
 .step h3{font-size:17px;margin:6px 0}
 .step p{font-size:14px;color:var(--gris)}
@@ -110,10 +110,10 @@ section{padding:72px 0}
 /* RESERVA */
 .book{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
 @media(max-width:860px){.book{grid-template-columns:1fr}}
-.panel{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:26px}
+.panel{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:26px}
 .field{display:grid;gap:6px;margin-bottom:16px}
 .field label{font-size:13px;font-weight:700}
-.field input[type=text],.field input[type=date]{width:100%;padding:14px;border:2px solid var(--linea);border-radius:12px;font:inherit;background:#fff}
+.field input[type=text],.field input[type=date]{width:100%;padding:14px;border:2px solid var(--linea);border-radius:12px;font:inherit;background:var(--card)}
 .field input:focus{border-color:var(--azul);outline:0}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--linea);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:14px}
@@ -139,16 +139,29 @@ section{padding:72px 0}
 .vids figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(6,11,22,.88));color:#fff;font-size:14px;font-weight:700;line-height:1.3;pointer-events:none}
 .vids figcaption small{display:block;font-weight:400;color:#C2CCDC;font-size:12px}
 .prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-.prod{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:18px 16px 20px;text-align:center}
-.prod .ph{height:210px;display:flex;align-items:center;justify-content:center;background:var(--fondo);border-radius:12px;margin-bottom:14px}
+.prod{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:18px 16px 20px;text-align:center}
+.prod .ph{height:210px;display:flex;align-items:center;justify-content:center;background:#E3E8EF;border-radius:12px;margin-bottom:14px}
 .prod img{max-height:190px;width:auto;object-fit:contain}
 .prod h3{font-size:17px}
 .prod p{font-size:13px;color:var(--gris);margin-top:4px}
 .prod .use{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);background:var(--azul-suave);padding:4px 10px;border-radius:999px}
 
+
+.ba-title{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:26px;margin:46px 0 16px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.ba{grid-template-columns:1fr}}
+.pair{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:12px}
+.pair .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair figure{position:relative;border-radius:12px;overflow:hidden;background:var(--noche);aspect-ratio:9/16}
+.pair video{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(6,11,22,.8);color:#fff}
+.tag.after{background:var(--azul)}
+.pair p{font-weight:700;font-size:15px;padding:12px 6px 4px}
+.pair p small{display:block;font-weight:400;color:var(--gris);font-size:13px}
+
 /* CONTACTO / FOOTER */
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.contact a{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:20px 22px;display:block}
+.contact a{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:20px 22px;display:block}
 .contact a:hover{border-color:var(--verde)}
 .contact small{color:var(--gris);display:block;font-size:13px}
 .contact b{font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.02em}
@@ -230,7 +243,7 @@ footer .lm{color:var(--ambar);font-weight:700}
   </div>
 </section>
 
-<section id="resultados">
+<section id="resultados" class="alt">
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Resultados reales</span>
@@ -251,10 +264,28 @@ footer .lm{color:var(--ambar);font-weight:700}
         <figcaption>Suzuki Swift<small>Resultado final</small></figcaption>
       </figure>
     </div>
+
+    <h3 class="ba-title">Antes y después</h3>
+    <div class="ba">
+      <div class="pair">
+        <div class="two">
+          <figure><span class="tag">Antes</span><video muted loop playsinline preload="none" poster="media/swift_antes.jpg" data-src="media/swift_antes.mp4" aria-label="Suzuki Swift antes del servicio"></video></figure>
+          <figure><span class="tag after">Después</span><video muted loop playsinline preload="none" poster="media/swift.jpg" data-src="media/swift.mp4" aria-label="Suzuki Swift después del servicio"></video></figure>
+        </div>
+        <p>Suzuki Swift<small>Lavado y detailing a domicilio</small></p>
+      </div>
+      <div class="pair">
+        <div class="two">
+          <figure><span class="tag">Antes</span><video muted loop playsinline preload="none" poster="media/territory_antes.jpg" data-src="media/territory_antes.mp4" aria-label="Ford Territory antes del servicio"></video></figure>
+          <figure><span class="tag after">Después</span><video muted loop playsinline preload="none" poster="media/territory.jpg" data-src="media/territory.mp4" aria-label="Ford Territory después del servicio"></video></figure>
+        </div>
+        <p>Ford Territory<small>Lavado y detailing a domicilio</small></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="productos" class="alt">
+<section id="productos">
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Productos</span>
@@ -271,7 +302,7 @@ footer .lm{color:var(--ambar);font-weight:700}
   </div>
 </section>
 
-<section id="como">
+<section id="como" class="alt">
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Cómo funciona</span>
@@ -285,7 +316,7 @@ footer .lm{color:var(--ambar);font-weight:700}
   </div>
 </section>
 
-<section id="proceso" class="alt">
+<section id="proceso">
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Proceso del cerámico</span>
@@ -301,7 +332,7 @@ footer .lm{color:var(--ambar);font-weight:700}
   </div>
 </section>
 
-<section id="reserva">
+<section id="reserva" class="alt">
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Reserva</span>
@@ -358,6 +389,7 @@ footer .lm{color:var(--ambar);font-weight:700}
         <img src="img/logo.png" alt="Detail2Go" style="height:48px;width:auto" onerror="this.outerHTML='<div class=&quot;disp&quot; style=&quot;font-size:26px;color:#fff&quot;>DETAIL2GO</div>'">
         <p class="lm" style="margin-top:6px">“No vendemos lavados. Te regalamos tiempo.”</p>
         <p style="margin-top:6px">Estética automotriz · Arequipa, Perú</p>
+        <p style="margin-top:2px">Sede: Tío Grande, Sachaca</p>
       </div>
       <div class="social">
         <a href="https://www.instagram.com/detail2.go/" target="_blank" rel="noopener">Instagram</a>
@@ -388,10 +420,10 @@ const PRICES = {
   sedan: { premium:{p:90},  combo:{p:55}, interior:{p:35}, exterior:{p:25}, faros:{p:70,o:100} },
   suv:   { premium:{p:100}, combo:{p:65}, interior:{p:40}, exterior:{p:30}, faros:{p:70,o:100} }
 };
+// Cerámico: SUV / camioneta; sedán y hatchback = S/ 50 menos
 const CERAMIC = {
-  ceramic_start: { p:400 },
-  ceramic_pro:   { p:600, o:900 },
-  ceramic_elite: { p:650 }
+  suv:   { ceramic_start:{p:400}, ceramic_pro:{p:600, o:900}, ceramic_elite:{p:650} },
+  sedan: { ceramic_start:{p:350}, ceramic_pro:{p:550, o:850}, ceramic_elite:{p:600} }
 };
 
 const SERVICES = [
@@ -421,7 +453,7 @@ const SERVICES = [
 
 const PLACES = {
   domicilio: { label:'A domicilio (tu cochera)', short:'A domicilio' },
-  sede:      { label:'Sede Detail2Go · Sachaca', short:'Sede Sachaca', sub:'Los cerámicos se hacen aquí' },
+  sede:      { label:'Sede Detail2Go · Tío Grande, Sachaca', short:'Sede Sachaca', sub:'Tío Grande, Sachaca. Los cerámicos se hacen aquí' },
   taller:    { label:'FirstStop · Mecánica Express El Chaval', short:'FirstStop', sub:'Taller aliado' }
 };
 /* ============================================================ */
@@ -430,7 +462,7 @@ const state = { cat:'lavado', veh:'sedan', svc:'premium', place:'domicilio' };
 const $ = s => document.querySelector(s);
 const svcById = id => SERVICES.find(s => s.id === id);
 const isCer = id => id.startsWith('ceramic');
-const priceOf = id => isCer(id) ? CERAMIC[id] : PRICES[state.veh][id];
+const priceOf = id => isCer(id) ? CERAMIC[state.veh][id] : PRICES[state.veh][id];
 const money = n => 'S/ ' + n;
 
 function renderCards(){
@@ -455,15 +487,12 @@ function renderCards(){
 
   const cer = state.cat === 'ceramico';
   $('#where').innerHTML = cer
-    ? `📍 <span><b>Los cerámicos no son a domicilio.</b> Se hacen en nuestra sede en Sachaca o en FirstStop, tú eliges.</span>`
+    ? `📍 <span><b>Los cerámicos no son a domicilio.</b> Se hacen en nuestra sede en Tío Grande, Sachaca, o en FirstStop. Tú eliges.</span>`
     : `🏠 <span><b>Te atendemos en tu cochera.</b> Solo necesitas punto de agua y energía eléctrica.</span>`;
   $('#promoBox').innerHTML = cer
-    ? `<div class="promo">🎁 <b>Promo navideña:</b> Ceramic Pro 3Y a ${money(CERAMIC.ceramic_pro.p)} (antes ${money(CERAMIC.ceramic_pro.o)}) con detallado y restauración de faros de regalo.</div>`
+    ? `<div class="promo">🎁 <b>Promo navideña:</b> Ceramic Pro 3Y a ${money(CERAMIC[state.veh].ceramic_pro.p)} (antes ${money(CERAMIC[state.veh].ceramic_pro.o)}) con detallado y restauración de faros de regalo.</div>`
     : '';
-  $('#hint').textContent = cer
-    ? 'Precios referenciales para sedán. En SUV y camionetas el precio puede variar: consúltanos.'
-    : '';
-  $('#vehSeg').style.display = cer ? 'none' : '';
+  $('#hint').textContent = cer ? 'Sedán y hatchback: S/ 50 menos que SUV y camioneta. El precio de abajo ya lo incluye.' : '';
 }
 
 function renderBook(){
@@ -487,7 +516,7 @@ function renderBook(){
   const total = priceOf(s.id).p + motor;
   $('#sSvc').textContent = s.name + (motor ? ' + motor' : '');
   $('#sTot').textContent = money(total);
-  $('#sVeh').textContent = cer ? 'Sedán (ref.)' : (state.veh === 'sedan' ? 'Sedán / Hatchback' : 'SUV / Camioneta');
+  $('#sVeh').textContent = state.veh === 'sedan' ? 'Sedán / Hatchback' : 'SUV / Camioneta';
   $('#sPlace').textContent = PLACES[state.place].short;
   $('#fabTxt').innerHTML = `${s.name}<b>${money(total)}</b>`;
   return { s, total, motor };
@@ -504,7 +533,7 @@ function sendBooking(e){
   const { s, total, motor } = renderBook();
   const car = $('#fCar').value.trim() || 'No especificado';
   const date = $('#fDate').value || 'A coordinar';
-  const veh = isCer(s.id) ? 'Sedán (precio referencial)' : (state.veh === 'sedan' ? 'Sedán / Hatchback' : 'SUV / Camioneta');
+  const veh = state.veh === 'sedan' ? 'Sedán / Hatchback' : 'SUV / Camioneta';
   const msg = [
     '*RESERVA DETAIL2GO*', '',
     `*Cliente:* ${name}`,
@@ -561,7 +590,7 @@ new IntersectionObserver(en => { fab.style.visibility = en[0].isIntersecting ? '
 
 // videos: cargan y se reproducen solo cuando se ven; tocar = pausa/play
 (function(){
-  const vids = document.querySelectorAll('.vids video');
+  const vids = document.querySelectorAll('.vids video, .pair video');
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting){
