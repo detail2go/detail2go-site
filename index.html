@@ -159,6 +159,19 @@ section{padding:72px 0}
 .pair p{font-weight:700;font-size:15px;padding:12px 6px 4px}
 .pair p small{display:block;font-weight:400;color:var(--gris);font-size:13px}
 
+
+/* NAVIDAD (sutil): se activa/desactiva con NAVIDAD en el script */
+.xmas-bar{display:none;background:#6E1F2C;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:9px 16px}
+.xmas-bar a{text-decoration:underline;text-underline-offset:3px;color:#FFD98A;margin-left:8px;white-space:nowrap}
+body.navidad .xmas-bar{display:block}
+.hero .wrap{position:relative;z-index:1}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),calc(100vh + 20px),0)}}
+.xmas-foot{display:none;margin-top:2px;color:var(--ambar);font-weight:700}
+body.navidad .xmas-foot{display:block}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+
 /* CONTACTO / FOOTER */
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .contact a{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:20px 22px;display:block}
@@ -182,6 +195,8 @@ footer .lm{color:var(--ambar);font-weight:700}
 </head>
 <body>
 
+<div class="xmas-bar" role="note">🎄 Promo navideña: Ceramic Pro 3Y con detallado y restauración de faros de regalo <a href="#servicios" data-cat="ceramico">Ver cerámicos</a></div>
+
 <nav>
   <div class="wrap nav-in">
     <a href="#" class="brand" aria-label="Detail2Go">
@@ -199,6 +214,7 @@ footer .lm{color:var(--ambar);font-weight:700}
 </nav>
 
 <header class="hero">
+  <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow" style="color:#8FB6EE">Arequipa · Productos Vonixx</p>
     <h1 class="disp" style="margin-top:10px">Tu auto impecable,<br><span>sin salir de casa</span></h1>
@@ -390,6 +406,7 @@ footer .lm{color:var(--ambar);font-weight:700}
         <p class="lm" style="margin-top:6px">“No vendemos lavados. Te regalamos tiempo.”</p>
         <p style="margin-top:6px">Estética automotriz · Arequipa, Perú</p>
         <p style="margin-top:2px">Sede: Tío Grande, Sachaca</p>
+        <p class="xmas-foot">Felices fiestas desde Detail2Go 🎄</p>
       </div>
       <div class="social">
         <a href="https://www.instagram.com/detail2.go/" target="_blank" rel="noopener">Instagram</a>
@@ -414,6 +431,7 @@ const CONTACT = {
   alejandro: '51937631302',
   luis: '51946638348'
 };
+const NAVIDAD = true;   // pon false para quitar los detalles navideños
 const MOTOR_EXTRA = { sedan: 15, suv: 20 };
 
 const PRICES = {
@@ -603,6 +621,18 @@ new IntersectionObserver(en => { fab.style.visibility = en[0].isIntersecting ? '
     v.addEventListener('click', () => v.paused ? v.play() : v.pause());
   });
 })();
+
+// Navidad: barra, nieve suave en la cabecera y mensaje en el pie
+if (NAVIDAD){
+  document.body.classList.add('navidad');
+  const snow = $('#snow');
+  for (let i = 0; i < 26; i++){
+    const f = document.createElement('i'), z = 2 + Math.random() * 3;
+    f.style.cssText = `left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${(.25+Math.random()*.35).toFixed(2)};` +
+      `animation-duration:${(10+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;--dx:${(Math.random()*60-30).toFixed(0)}px`;
+    snow.appendChild(f);
+  }
+}
 
 refresh();
 </script>
