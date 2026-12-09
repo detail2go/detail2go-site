@@ -37,14 +37,14 @@ h2.disp{font-size:clamp(30px,5vw,46px)}
 :focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
 
 /* NAV */
-nav{position:sticky;top:0;z-index:50;background:rgba(235,238,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+nav{position:sticky;top:0;z-index:50;background:rgba(15,26,46,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{height:44px;width:auto}
-.wordmark{display:none;font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.03em;color:var(--noche)}
+.wordmark{display:none;font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.03em;color:#fff}
 .wordmark b{color:var(--azul);font-weight:400}
-.nav-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:700;color:var(--gris)}
-.nav-links a:hover{color:var(--azul)}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:700;color:#AEBBD0}
+.nav-links a:hover{color:#fff}
 .nav-links .btn{padding:10px 18px;font-size:14px;color:#fff}
 @media(max-width:720px){.nav-links a:not(.btn){display:none}}
 
@@ -99,6 +99,8 @@ section{padding:72px 0}
 .card.cer[aria-pressed="true"] .pick{background:var(--ambar);color:var(--noche)}
 .promo{background:var(--ambar-suave);border:1px solid #E3C77F;border-radius:14px;padding:14px 18px;font-size:14px;margin-bottom:20px}
 .hint{font-size:13px;color:var(--gris);margin-top:16px}
+.next{margin-top:22px}
+.next .btn{width:100%;max-width:420px;padding:16px 24px}
 
 /* PASOS */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
@@ -147,17 +149,6 @@ section{padding:72px 0}
 .prod .use{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);background:var(--azul-suave);padding:4px 10px;border-radius:999px}
 
 
-.ba-title{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:26px;margin:46px 0 16px}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:700px){.ba{grid-template-columns:1fr}}
-.pair{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:12px}
-.pair .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pair figure{position:relative;border-radius:12px;overflow:hidden;background:var(--noche);aspect-ratio:9/16}
-.pair video{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(6,11,22,.8);color:#fff}
-.tag.after{background:var(--azul)}
-.pair p{font-weight:700;font-size:15px;padding:12px 6px 4px}
-.pair p small{display:block;font-weight:400;color:var(--gris);font-size:13px}
 
 
 /* NAVIDAD (sutil): se activa/desactiva con NAVIDAD en el script */
@@ -236,9 +227,9 @@ footer .lm{color:var(--ambar);font-weight:700}
 <section id="servicios">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Servicios y precios</span>
+      <span class="eyebrow">Paso 1 · Elige tu servicio</span>
       <h2 class="disp">Elige lo que necesitas</h2>
-      <p>Toca un servicio para seleccionarlo. Abajo reservas por WhatsApp con el precio ya calculado.</p>
+      <p>Toca un servicio para seleccionarlo. Luego pulsa "Continuar" para reservar.</p>
     </div>
 
     <div class="controls">
@@ -256,6 +247,7 @@ footer .lm{color:var(--ambar);font-weight:700}
     <div id="promoBox"></div>
     <div class="grid" id="cards"></div>
     <p class="hint" id="hint"></p>
+    <div class="next"><a href="#reserva" class="btn btn-azul" id="nextBtn">Continuar</a></div>
   </div>
 </section>
 
@@ -281,23 +273,6 @@ footer .lm{color:var(--ambar);font-weight:700}
       </figure>
     </div>
 
-    <h3 class="ba-title">Antes y después</h3>
-    <div class="ba">
-      <div class="pair">
-        <div class="two">
-          <figure><span class="tag">Antes</span><video muted loop playsinline preload="none" poster="media/swift_antes.jpg" data-src="media/swift_antes.mp4" aria-label="Suzuki Swift antes del servicio"></video></figure>
-          <figure><span class="tag after">Después</span><video muted loop playsinline preload="none" poster="media/swift.jpg" data-src="media/swift.mp4" aria-label="Suzuki Swift después del servicio"></video></figure>
-        </div>
-        <p>Suzuki Swift<small>Lavado y detailing a domicilio</small></p>
-      </div>
-      <div class="pair">
-        <div class="two">
-          <figure><span class="tag">Antes</span><video muted loop playsinline preload="none" poster="media/territory_antes.jpg" data-src="media/territory_antes.mp4" aria-label="Ford Territory antes del servicio"></video></figure>
-          <figure><span class="tag after">Después</span><video muted loop playsinline preload="none" poster="media/territory.jpg" data-src="media/territory.mp4" aria-label="Ford Territory después del servicio"></video></figure>
-        </div>
-        <p>Ford Territory<small>Lavado y detailing a domicilio</small></p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -351,25 +326,26 @@ footer .lm{color:var(--ambar);font-weight:700}
 <section id="reserva" class="alt">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Reserva</span>
-      <h2 class="disp">Agenda por WhatsApp</h2>
+      <span class="eyebrow">Paso 2 · Confirma y reserva</span>
+      <h2 class="disp">Reserva por WhatsApp</h2>
+      <p>Completa tus datos. Se abrirá WhatsApp con tu pedido ya escrito y nosotros confirmamos la fecha. No pagas nada ahora.</p>
     </div>
     <div class="book">
       <div class="panel">
         <div class="field">
-          <label for="fName">Tu nombre</label>
+          <label for="fName">Tu nombre <span style="color:#B3261E">*</span></label>
           <input type="text" id="fName" placeholder="Ej: Carlos Pérez" autocomplete="name">
         </div>
         <div class="field">
-          <label for="fCar">Marca y modelo de tu auto</label>
+          <label for="fCar">Marca y modelo de tu auto <span style="font-weight:400;color:var(--gris)">(opcional)</span></label>
           <input type="text" id="fCar" placeholder="Ej: Toyota Yaris 2020">
         </div>
         <div class="field">
-          <label for="fDate">Fecha deseada</label>
+          <label for="fDate">Fecha deseada <span style="font-weight:400;color:var(--gris)">(opcional)</span></label>
           <input type="date" id="fDate">
         </div>
         <div class="field" id="placeField">
-          <label>¿Dónde se hace?</label>
+          <label>¿Dónde quieres hacer el cerámico?</label>
           <div class="opts" id="placeOpts"></div>
         </div>
         <div class="field" id="motorField" style="display:none">
@@ -379,19 +355,20 @@ footer .lm{color:var(--ambar);font-weight:700}
       </div>
 
       <aside class="summary" aria-live="polite">
-        <span class="k">Tu selección</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="k">Tu pedido</span><a href="#servicios" style="font-size:12px;font-weight:700;color:#8FB6EE;text-decoration:underline;text-underline-offset:3px">Cambiar</a></div>
         <div class="svc" id="sSvc">—</div>
         <div class="tot" id="sTot">S/ 0</div>
         <dl>
           <div><dt>Vehículo</dt><dd id="sVeh"></dd></div>
           <div><dt>Lugar</dt><dd id="sPlace"></dd></div>
         </dl>
-        <a href="#" class="btn btn-wa" id="sendWa">Reservar por WhatsApp</a>
-        <small>Confirmamos disponibilidad por WhatsApp. No pagas nada ahora.</small>
+        <a href="#" class="btn btn-wa" id="sendWa">Enviar reserva por WhatsApp</a>
+        <small>Falta tu nombre para enviar. Se abre WhatsApp con el pedido listo.</small>
       </aside>
     </div>
 
-    <div class="contact" style="margin-top:36px">
+    <p style="margin:36px 0 12px;font-weight:700">¿Prefieres escribirnos directo?</p>
+    <div class="contact">
       <a href="#" data-wa="alejandro"><small>Alejandro Benavides</small><b>937 631 302</b></a>
       <a href="#" data-wa="luis"><small>Luis Alcázar</small><b>946 638 348</b></a>
     </div>
@@ -419,7 +396,7 @@ footer .lm{color:var(--ambar);font-weight:700}
 
 <div class="fab" id="fab">
   <span id="fabTxt">Servicio<b>S/ 0</b></span>
-  <a href="#reserva" class="btn btn-wa">Reservar</a>
+  <a href="#reserva" class="btn btn-wa">Continuar</a>
 </div>
 
 <script>
@@ -523,6 +500,7 @@ function renderBook(){
     <span>${PLACES[k].label}${PLACES[k].sub ? `<small>${PLACES[k].sub}</small>` : ''}</span></label>`).join('');
   document.querySelectorAll('input[name=place]').forEach(r => r.addEventListener('change', e => { state.place = e.target.value; renderBook(); }));
 
+  $('#placeField').style.display = cer ? '' : 'none';
   // adicional motor: solo interior / exterior / combo
   const motorOk = ['interior','exterior','combo'].includes(s.id);
   $('#motorField').style.display = motorOk ? '' : 'none';
@@ -537,6 +515,7 @@ function renderBook(){
   $('#sVeh').textContent = state.veh === 'sedan' ? 'Sedán / Hatchback' : 'SUV / Camioneta';
   $('#sPlace').textContent = PLACES[state.place].short;
   $('#fabTxt').innerHTML = `${s.name}<b>${money(total)}</b>`;
+  $('#nextBtn').textContent = `Continuar con ${s.name} · ${money(total)}`;
   return { s, total, motor };
 }
 
@@ -608,7 +587,7 @@ new IntersectionObserver(en => { fab.style.visibility = en[0].isIntersecting ? '
 
 // videos: cargan y se reproducen solo cuando se ven; tocar = pausa/play
 (function(){
-  const vids = document.querySelectorAll('.vids video, .pair video');
+  const vids = document.querySelectorAll('.vids video');
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting){
